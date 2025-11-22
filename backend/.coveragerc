@@ -1,0 +1,102 @@
+[run]
+# Source directories to measure coverage
+source = apps
+
+# Files to omit from coverage
+omit =
+    */migrations/*
+    */tests/*
+    */test_*.py
+    */*_test.py
+    */conftest.py
+    */__init__.py
+    */apps.py
+    */admin.py
+    */wsgi.py
+    */asgi.py
+    */.venv/*
+    */venv/*
+    */env/*
+    */config/*
+    manage.py
+    setup.py
+    */staticfiles/*
+    */media/*
+
+# Branch coverage
+branch = True
+
+# Parallel processing
+parallel = True
+
+# Data file location
+data_file = .coverage
+
+[report]
+# Reporting precision
+precision = 2
+
+# Show missing lines
+show_missing = True
+
+# Skip covered files in report
+skip_covered = False
+
+# Skip empty files
+skip_empty = True
+
+# Exclude lines from coverage
+exclude_lines =
+    # Standard pragma
+    pragma: no cover
+
+    # Don't complain about missing debug-only code
+    def __repr__
+    def __str__
+
+    # Don't complain if tests don't hit defensive assertion code
+    raise AssertionError
+    raise NotImplementedError
+
+    # Don't complain if non-runnable code isn't run
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+    if typing.TYPE_CHECKING:
+
+    # Don't complain about abstract methods
+    @abstractmethod
+    @abc.abstractmethod
+
+    # Don't complain about protocol methods
+    \.\.\.
+
+    # Don't complain about pass statements
+    pass
+
+    # Don't complain about debug code
+    import pdb
+    pdb.set_trace()
+    breakpoint()
+
+# Ignore errors
+ignore_errors = False
+
+# Sort by name
+sort = Name
+
+[html]
+# HTML report directory
+directory = htmlcov
+
+# HTML report title
+title = ReAnalytics Backend Test Coverage Report
+
+[xml]
+# XML report file
+output = coverage.xml
+
+[paths]
+# Combine paths for parallel runs
+source =
+    apps/
+    */apps/

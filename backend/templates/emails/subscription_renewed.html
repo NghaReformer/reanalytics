@@ -1,0 +1,96 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Subscription Renewed Successfully{% endblock %}
+
+{% block content %}
+<h1>Your Subscription Has Been Renewed</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p>Your ReAnalytics subscription has been successfully renewed. Thank you for continuing your learning journey with us!</p>
+
+<div class="success-box">
+    <p style="margin: 0;"><strong>✓ Subscription Active</strong></p>
+</div>
+
+<h2>Subscription Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Plan:</td>
+        <td class="value"><strong>{{ plan.name }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Billing Period:</td>
+        <td class="value">{{ subscription.current_period_start|date:"F d, Y" }} - {{ subscription.current_period_end|date:"F d, Y" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Amount Charged:</td>
+        <td class="value"><strong style="color: #3b4cca;">${{ amount|floatformat:2 }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Payment Method:</td>
+        <td class="value">{{ subscription.payment_method|default:"Card ending in ****" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Next Renewal Date:</td>
+        <td class="value">{{ next_billing_date|date:"F d, Y" }}</td>
+    </tr>
+</table>
+
+<h2>What's Included</h2>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>Your {{ plan.name }} benefits:</strong></p>
+    <ul style="margin: 0;">
+        {% if plan.features %}
+            {% for feature in plan.features %}
+            <li>{{ feature }}</li>
+            {% endfor %}
+        {% else %}
+            <li>Unlimited access to all courses</li>
+            <li>New content added regularly</li>
+            <li>Download course materials</li>
+            <li>Priority support</li>
+            <li>Certificates of completion</li>
+        {% endif %}
+    </ul>
+</div>
+
+<h2>Continue Learning</h2>
+
+<p>Your subscription gives you unlimited access to our entire course library. Explore new courses and continue building your skills:</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/courses" class="button">Browse All Courses</a>
+</p>
+
+<h2>Manage Your Subscription</h2>
+
+<p>You can manage your subscription, update payment methods, or change your plan anytime from your account settings:</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/subscription" class="button button-secondary" style="color: #ffffff !important;">Manage Subscription</a>
+</p>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>Receipt Details:</strong></p>
+    <p style="margin: 0;">
+        A detailed receipt has been sent to your email. You can also download your receipt from your <a href="{{ frontend_url }}/billing">billing history</a>.
+    </p>
+</div>
+
+<h2>Questions?</h2>
+
+<p>If you have any questions about your subscription or billing, our support team is here to help:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:billing@reanalytics.com">billing@reanalytics.com</a></li>
+    <li><strong>Help Center:</strong> <a href="{{ frontend_url }}/support">Support Center</a></li>
+</ul>
+
+<p>Thank you for being a valued member of the ReAnalytics community!</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+{% if alert_level == "error" or alert_level == "critical" %}*** {{ alert_title|default:"CRITICAL SYSTEM ALERT" }} ***{% elif alert_level == "warning" %}*** {{ alert_title|default:"SYSTEM WARNING" }} ***{% else %}{{ alert_title|default:"SYSTEM NOTIFICATION" }}{% endif %}
+
+Hi Administrator,
+
+{{ message|default:"A system event requires your attention." }}
+
+{% if alert_level == "error" or alert_level == "critical" %}*** {{ alert_level|upper }} ALERT ***{% elif alert_level == "warning" %}*** WARNING ***{% elif alert_level == "success" %}*** SUCCESS ***{% else %}*** INFORMATION ***{% endif %}
+
+================================================================================
+ALERT DETAILS
+================================================================================
+
+Alert Type: {{ alert_level|upper|default:"INFO" }}
+Timestamp: {% now "F d, Y - g:i A T" %}
+{% if details.source %}Source: {{ details.source }}
+{% endif %}{% if details.environment %}Environment: {{ details.environment }}
+{% endif %}{% if details.severity %}Severity: {{ details.severity }}
+{% endif %}
+
+{% if details %}
+================================================================================
+ADDITIONAL INFORMATION
+================================================================================
+{% for key, value in details.items %}{% if key != "source" and key != "environment" and key != "severity" and key != "action_required" and key != "resolution_steps" %}
+{{ key|title }}: {{ value }}{% endif %}{% endfor %}
+{% endif %}
+
+{% if details.action_required %}
+================================================================================
+*** ACTION REQUIRED ***
+================================================================================
+
+{{ details.action_required }}
+{% endif %}
+
+{% if details.resolution_steps %}
+================================================================================
+RESOLUTION STEPS
+================================================================================
+{% if details.resolution_steps is iterable and details.resolution_steps is not string %}{% for step in details.resolution_steps %}
+{{ forloop.counter }}. {{ step }}{% endfor %}
+{% else %}
+{{ details.resolution_steps }}
+{% endif %}
+{% endif %}
+
+{% if details.affected_users %}
+================================================================================
+IMPACT
+================================================================================
+
+Affected Users: {{ details.affected_users }}
+{% if details.affected_services %}Affected Services: {{ details.affected_services }}
+{% endif %}{% if details.estimated_resolution %}Estimated Resolution: {{ details.estimated_resolution }}
+{% endif %}
+{% endif %}
+
+{% if details.error_message %}
+================================================================================
+ERROR DETAILS
+================================================================================
+
+{{ details.error_message }}
+{% endif %}
+
+{% if details.stack_trace %}
+================================================================================
+STACK TRACE
+================================================================================
+
+{{ details.stack_trace }}
+{% endif %}
+
+================================================================================
+SYSTEM RESOURCES
+================================================================================
+
+Admin Dashboard: {{ frontend_url }}/admin
+System Logs: {{ frontend_url }}/admin/logs
+Monitoring: {{ frontend_url }}/admin/monitoring
+Support: tech@reanalytics.com
+
+{% if alert_level == "error" or alert_level == "critical" %}
+*** THIS ALERT REQUIRES IMMEDIATE ATTENTION. PLEASE INVESTIGATE AND RESOLVE
+AS SOON AS POSSIBLE. ***
+{% endif %}
+
+Best regards,
+ReAnalytics System Monitoring
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on system alerts #}
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Commission Payment Receipt{% endblock %}
+
+{% block content %}
+<h1>Commission Payment Received</h1>
+
+<p>Hi {{ agent.user.first_name|default:"there" }},</p>
+
+<p>Great news! Your commission payment has been processed and is on its way to you.</p>
+
+<div class="success-box">
+    <p style="margin: 0; font-size: 24px; color: #00d084;"><strong>${{ total_amount|floatformat:2 }}</strong></p>
+    <p style="margin: 5px 0 0 0;">Payment Amount</p>
+</div>
+
+<h2>Payment Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Payment ID:</td>
+        <td class="value"><strong>#{{ payment.id }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Payment Date:</td>
+        <td class="value">{{ payment.created_at|date:"F d, Y" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Payment Method:</td>
+        <td class="value">{{ agent.payment_method|default:"Bank Transfer" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Processing Time:</td>
+        <td class="value">3-5 business days</td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #00d084;">Processed</span></td>
+    </tr>
+</table>
+
+<h2>Commissions Included</h2>
+
+<table class="details-table">
+    <thead>
+        <tr style="background-color: #f8f9fa;">
+            <td class="label" style="border-bottom: 2px solid #3b4cca;"><strong>Commission</strong></td>
+            <td class="value" style="border-bottom: 2px solid #3b4cca;"><strong>Level</strong></td>
+            <td class="value" style="border-bottom: 2px solid #3b4cca; text-align: right;"><strong>Amount</strong></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for commission in commissions %}
+        <tr>
+            <td class="label">
+                Transaction #{{ commission.transaction.transaction_number }}<br>
+                <span style="font-weight: normal; font-size: 14px; color: #666;">{{ commission.created_at|date:"M d, Y" }}</span>
+            </td>
+            <td class="value">Level {{ commission.level }}</td>
+            <td class="value" style="text-align: right;">${{ commission.amount|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="border-top: 2px solid #3b4cca; background-color: #f8f9fa;">
+            <td class="label" colspan="2"><strong>Total Payment</strong></td>
+            <td class="value" style="text-align: right;"><strong style="font-size: 18px; color: #3b4cca;">${{ total_amount|floatformat:2 }}</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="info-box">
+    <h3 style="margin-top: 0; color: #3b4cca;">Payment Summary</h3>
+    <table style="width: 100%; margin: 0;">
+        <tr>
+            <td style="padding: 5px 0;"><strong>Number of Commissions:</strong></td>
+            <td style="text-align: right; padding: 5px 0;">{{ commissions|length }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 0;"><strong>Payment Period:</strong></td>
+            <td style="text-align: right; padding: 5px 0;">{{ payment.period_start|date:"M d" }} - {{ payment.period_end|date:"M d, Y" }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 0;"><strong>Total Lifetime Earnings:</strong></td>
+            <td style="text-align: right; padding: 5px 0;">${{ agent.total_paid|floatformat:2 }}</td>
+        </tr>
+    </table>
+</div>
+
+<h2>What's Next?</h2>
+
+<p>Your payment is being processed and should arrive within 3-5 business days. You can track all your payments and commissions in your agent dashboard.</p>
+
+<p style="text-align: center;">
+    <a href="{{ dashboard_url }}/agent/payments" class="button">View Payment History</a>
+</p>
+
+<h2>Keep Earning</h2>
+
+<p>Continue sharing ReAnalytics courses with your network to earn more commissions. Your current pending balance: <strong>${{ agent.pending_payout|default:"0.00"|floatformat:2 }}</strong></p>
+
+<div class="info-box">
+    <p style="margin: 0;"><strong>Your Referral Code:</strong> {{ agent.code }}</p>
+</div>
+
+<h2>Questions?</h2>
+
+<p>If you have any questions about this payment, please contact our agent support team:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:agents@reanalytics.com">agents@reanalytics.com</a></li>
+    <li><strong>Reference:</strong> Payment #{{ payment.id }}</li>
+</ul>
+
+<p>Thank you for being a valued member of the ReAnalytics agent network!</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

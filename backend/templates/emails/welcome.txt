@@ -1,0 +1,56 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+Welcome to ReAnalytics, {{ user.first_name|default:"there" }}!
+
+We're thrilled to have you join our community of data professionals and
+analytics enthusiasts. ReAnalytics & Consulting is your gateway to mastering
+data analytics, business intelligence, and consulting excellence.
+
+*** YOUR ACCOUNT HAS BEEN CREATED SUCCESSFULLY! ***
+
+================================================================================
+WHAT'S NEXT?
+================================================================================
+
+1. VERIFY YOUR EMAIL
+   Please confirm your email address to activate your account and unlock all
+   features.
+
+   Verify here: {{ verification_url }}
+
+2. COMPLETE YOUR PROFILE
+   Tell us more about yourself to help us personalize your learning experience.
+
+   Update profile: {{ frontend_url }}/profile
+
+3. EXPLORE OUR COURSES
+   Browse our comprehensive catalog of courses in data analytics, Python, R,
+   SQL, Tableau, and more.
+
+   Browse courses: {{ frontend_url }}/courses
+
+================================================================================
+QUICK START TIPS
+================================================================================
+
+- Check out our free introductory courses to get started
+- Join our community forums to connect with other learners
+- Subscribe to our newsletter for expert tips and updates
+- Become an agent to earn commissions on course referrals
+
+================================================================================
+NEED HELP?
+================================================================================
+
+Our support team is here to help you get the most out of ReAnalytics. Feel
+free to reach out if you have any questions:
+
+Email: support@reanalytics.com
+Help Center: {{ frontend_url }}/support
+
+We're excited to be part of your analytics journey!
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

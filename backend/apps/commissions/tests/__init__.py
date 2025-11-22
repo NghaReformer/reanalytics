@@ -1,0 +1,1 @@
+"""Commission app tests"""

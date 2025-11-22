@@ -1,0 +1,112 @@
+{% extends "emails/base.html" %}
+
+{% block title %}You Earned a Commission!{% endblock %}
+
+{% block content %}
+<h1>Congratulations, {{ agent.user.first_name|default:"there" }}! 🎉</h1>
+
+<p>Great news! You've earned a new commission on a sale through your referral.</p>
+
+<div class="success-box">
+    <p style="margin: 0; font-size: 24px; color: #00d084;"><strong>${{ commission.amount|floatformat:2 }}</strong></p>
+    <p style="margin: 5px 0 0 0;">Commission Earned</p>
+</div>
+
+<h2>Commission Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Commission Type:</td>
+        <td class="value">
+            <strong>
+                {% if commission.level == 1 %}
+                    Direct Sale (Level 1)
+                {% elif commission.level == 2 %}
+                    Level 2 Commission
+                {% elif commission.level == 3 %}
+                    Level 3 Commission
+                {% else %}
+                    Level {{ commission.level }} Commission
+                {% endif %}
+            </strong>
+        </td>
+    </tr>
+    <tr>
+        <td class="label">Transaction:</td>
+        <td class="value">#{{ transaction.transaction_number }}</td>
+    </tr>
+    <tr>
+        <td class="label">Sale Amount:</td>
+        <td class="value">${{ transaction.amount|floatformat:2 }}</td>
+    </tr>
+    <tr>
+        <td class="label">Commission Rate:</td>
+        <td class="value">{{ commission.rate|floatformat:1 }}%</td>
+    </tr>
+    <tr>
+        <td class="label">Date Earned:</td>
+        <td class="value">{{ commission.created_at|date:"F d, Y" }} at {{ commission.created_at|time:"g:i A" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #00d084;">{{ commission.status|default:"Pending" }}</span></td>
+    </tr>
+</table>
+
+<div class="info-box">
+    <h3 style="margin-top: 0; color: #3b4cca;">Your Earnings Summary</h3>
+    <table style="width: 100%; margin: 0;">
+        <tr>
+            <td style="padding: 5px 0;"><strong>Total Commissions Earned:</strong></td>
+            <td style="text-align: right; padding: 5px 0;">${{ agent.total_commissions|default:commission.amount|floatformat:2 }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 0;"><strong>Pending Payout:</strong></td>
+            <td style="text-align: right; padding: 5px 0;">${{ agent.pending_payout|default:commission.amount|floatformat:2 }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 0;"><strong>Total Paid Out:</strong></td>
+            <td style="text-align: right; padding: 5px 0;">${{ agent.total_paid|default:"0.00"|floatformat:2 }}</td>
+        </tr>
+    </table>
+</div>
+
+<h2>Payment Information</h2>
+
+<p>Commissions are paid out on a regular schedule once your balance reaches the minimum payout threshold. Here's what you need to know:</p>
+
+<ul>
+    <li><strong>Minimum Payout:</strong> $50.00</li>
+    <li><strong>Payment Schedule:</strong> Monthly (1st of each month)</li>
+    <li><strong>Payment Method:</strong> {{ agent.payment_method|default:"Bank Transfer" }}</li>
+    <li><strong>Processing Time:</strong> 3-5 business days</li>
+</ul>
+
+{% if agent.pending_payout|default:0 < 50 %}
+<div class="alert-box">
+    <p style="margin: 0;"><strong>Note:</strong> You need ${{ 50|floatformat:2|add:"-"|add:agent.pending_payout|floatformat:2 }} more to reach the minimum payout threshold.</p>
+</div>
+{% else %}
+<div class="success-box">
+    <p style="margin: 0;"><strong>✓ You've reached the payout threshold!</strong> Your payment will be processed in the next payout cycle.</p>
+</div>
+{% endif %}
+
+<h2>Keep Growing Your Income</h2>
+
+<p>Want to earn more? Share your unique referral link with friends, colleagues, and on social media:</p>
+
+<div class="info-box">
+    <p style="margin: 0;"><strong>Your Referral Code:</strong> {{ agent.code }}</p>
+    <p style="margin: 5px 0 0 0; font-size: 14px;">Share this code with your network!</p>
+</div>
+
+<p style="text-align: center;">
+    <a href="{{ dashboard_url }}/agent" class="button">View Agent Dashboard</a>
+</p>
+
+<p>Thank you for being a valued ReAnalytics agent!</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

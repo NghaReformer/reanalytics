@@ -1,0 +1,64 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+THANK YOU FOR YOUR PURCHASE!
+
+Hi {{ customer.first_name|default:"there" }},
+
+We're excited to confirm your purchase from ReAnalytics & Consulting. Your
+order has been processed successfully, and you now have access to your
+purchased items.
+
+*** PAYMENT RECEIVED - ORDER CONFIRMED ***
+
+================================================================================
+ORDER DETAILS
+================================================================================
+
+Transaction Number: #{{ transaction.transaction_number }}
+Date: {{ transaction.created_at|date:"F d, Y" }} at {{ transaction.created_at|time:"g:i A" }}
+Payment Method: {{ transaction.payment_method|default:"Card" }}
+Status: {{ transaction.status|default:"Completed" }}
+
+================================================================================
+ITEMS PURCHASED
+================================================================================
+{% for item in items %}
+{{ item.name }}
+{% if item.description %}{{ item.description }}
+{% endif %}Price: ${{ item.price|floatformat:2 }}
+
+{% endfor %}
+--------------------------------------------------------------------------------
+TOTAL AMOUNT: ${{ transaction.amount|floatformat:2 }}
+================================================================================
+
+WHAT'S NEXT?
+
+Your purchased courses are now available in your account. Start learning
+right away!
+
+Access your dashboard: {{ frontend_url }}/dashboard
+
+QUICK ACCESS:
+
+- View Courses: {{ frontend_url }}/my-courses
+- Download Receipt: {{ frontend_url }}/transactions/{{ transaction.transaction_number }}
+- Get Support: {{ frontend_url }}/support
+
+================================================================================
+NEED HELP?
+================================================================================
+
+If you have any questions about your purchase or need assistance getting
+started, our support team is here to help:
+
+Email: support@reanalytics.com
+Reference: Transaction #{{ transaction.transaction_number }}
+
+Thank you for choosing ReAnalytics & Consulting. We're committed to your
+success!
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

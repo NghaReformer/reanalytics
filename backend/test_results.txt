@@ -1,0 +1,42 @@
+[GET] /api/v1/auth/users/me/ - HTTP 200
+[GET] /api/v1/auth/users/ - HTTP 200
+[GET] /api/v1/geography/countries/ - HTTP 404
+[GET] /api/v1/geography/regions/ - HTTP 404
+[GET] /api/v1/geography/cities/ - HTTP 404
+[GET] /api/v1/schools/ - HTTP 200
+[GET] /api/v1/schools/faculties/ - HTTP 404
+[GET] /api/v1/schools/specializations/ - HTTP 404
+[GET] /api/v1/products/ - HTTP 200
+[GET] /api/v1/products/categories/ - HTTP 404
+[GET] /api/v1/agents/ - HTTP 200
+[GET] /api/v1/agents/tiers/ - HTTP 404
+[GET] /api/v1/agents/agent-relationships/ - HTTP 200
+[GET] /api/v1/customers/ - HTTP 200
+[GET] /api/v1/customers/segments/ - HTTP 404
+[GET] /api/v1/subscriptions/ - HTTP 500
+[GET] /api/v1/subscriptions/events/ - HTTP 500
+[GET] /api/v1/transactions/ - HTTP 200
+[GET] /api/v1/commissions/ - HTTP 200
+[GET] /api/v1/commissions/commission-payments/ - HTTP 200
+[GET] /api/v1/payments/stripe/customers/ - HTTP 404
+[GET] /api/v1/payments/stripe/payments/ - HTTP 200
+[GET] /api/v1/payments/stripe/subscriptions/ - HTTP 200
+[GET] /api/v1/payments/paypal/accounts/ - HTTP 404
+[GET] /api/v1/payments/paypal/payments/ - HTTP 404
+[GET] /api/v1/reports/sales-summary/ - HTTP 404
+[GET] /api/v1/reports/commission-summary/ - HTTP 404
+[GET] /api/v1/reports/agent-performance/ - HTTP 404
+[GET] /api/v1/quickbooks/connection-status/ - HTTP 404
+[GET] /api/v1/audit/audit-logs/ - HTTP 404
+[GET] /api/v1/audit/data-access-logs/ - HTTP 404
+[GET] /api/v1/core/health/ - HTTP 200
+[GET] /api/v1/core/live/ - HTTP 200
+[GET] /api/v1/core/ready/ - HTTP 200
+[GET] /api/v1/referrals/ - HTTP 200
+[GET] /api/v1/testimonials/ - HTTP 200
+=== SUMMARY ===
+Total tests: 36
+Successful (200): 17
+Not Found (404): 17
+Unauthorized (401/403): 0
+Server Errors (500): 2

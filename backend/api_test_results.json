@@ -1,0 +1,216 @@
+{
+  "passed": [
+    {
+      "test": "List product categories",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.408973",
+      "details": {
+        "time": "0.035s"
+      }
+    },
+    {
+      "test": "List products",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.441820",
+      "details": {
+        "time": "0.033s"
+      }
+    },
+    {
+      "test": "List product prices",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.473712",
+      "details": {
+        "time": "0.032s"
+      }
+    },
+    {
+      "test": "List commissions",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.571668",
+      "details": {
+        "time": "0.057s"
+      }
+    },
+    {
+      "test": "List reports",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.661852",
+      "details": {
+        "time": "0.022s"
+      }
+    },
+    {
+      "test": "QuickBooks base endpoint",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.692556",
+      "details": {
+        "time": "0.031s"
+      }
+    },
+    {
+      "test": "Unauthenticated access blocked",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.793140",
+      "details": {}
+    },
+    {
+      "test": "Invalid token rejected",
+      "status": "PASS",
+      "timestamp": "2025-11-22T07:11:55.814450",
+      "details": {}
+    }
+  ],
+  "failed": [
+    {
+      "test": "Create product category",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.514106",
+      "details": {
+        "expected_status": 201,
+        "actual_status": 400,
+        "response": "{\"slug\":[\"This field is required.\"]}"
+      }
+    },
+    {
+      "test": "List commission rules",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.596742",
+      "details": {
+        "expected_status": 200,
+        "actual_status": 404,
+        "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <title>Page not found at /api/v1/commissions/commission-rules/</title>\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body > :where(header, main, footer) { border-bottom:1px solid #ddd; }\n    h1 { font-weight"
+      }
+    },
+    {
+      "test": "List agent payments",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.618122",
+      "details": {
+        "expected_status": 200,
+        "actual_status": 404,
+        "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <title>Page not found at /api/v1/payments/agent-payments/</title>\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body > :where(header, main, footer) { border-bottom:1px solid #ddd; }\n    h1 { font-weight:norm"
+      }
+    },
+    {
+      "test": "List payment methods",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.639993",
+      "details": {
+        "expected_status": 200,
+        "actual_status": 404,
+        "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <title>Page not found at /api/v1/payments/payment-methods/</title>\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body > :where(header, main, footer) { border-bottom:1px solid #ddd; }\n    h1 { font-weight:nor"
+      }
+    },
+    {
+      "test": "List referrals",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.710276",
+      "details": {
+        "expected_status": 200,
+        "actual_status": 404,
+        "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <title>Page not found at /api/v1/referrals/referrals/</title>\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body > :where(header, main, footer) { border-bottom:1px solid #ddd; }\n    h1 { font-weight:normal; "
+      }
+    },
+    {
+      "test": "List testimonials",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.732122",
+      "details": {
+        "expected_status": 200,
+        "actual_status": 404,
+        "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <title>Page not found at /api/v1/testimonials/testimonials/</title>\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body > :where(header, main, footer) { border-bottom:1px solid #ddd; }\n    h1 { font-weight:no"
+      }
+    },
+    {
+      "test": "Workflow: Create Agent",
+      "status": "FAIL",
+      "timestamp": "2025-11-22T07:11:55.769899",
+      "details": {
+        "expected_status": 201,
+        "actual_status": 400,
+        "response": "{\"user\":[\"This field is required.\"]}"
+      }
+    }
+  ],
+  "bugs": [
+    {
+      "number": 3,
+      "priority": "HIGH",
+      "endpoint": "POST /api/v1/agents/agents/",
+      "error": "Failed to create agent in workflow test",
+      "http_status": 500,
+      "expected": "Agent created successfully",
+      "actual": "Agent creation failed",
+      "fix_agent": "django-developer",
+      "reproduction": "POST to /api/v1/agents/agents/ with valid agent data"
+    }
+  ],
+  "performance": [
+    {
+      "endpoint": "GET /api/v1/products/product-categories/",
+      "time": 0.0348050594329834,
+      "status": 200
+    },
+    {
+      "endpoint": "GET /api/v1/products/products/",
+      "time": 0.03269839286804199,
+      "status": 200
+    },
+    {
+      "endpoint": "GET /api/v1/products/product-prices/",
+      "time": 0.031691551208496094,
+      "status": 200
+    },
+    {
+      "endpoint": "POST /api/v1/products/product-categories/",
+      "time": 0.04028058052062988,
+      "status": 400
+    },
+    {
+      "endpoint": "GET /api/v1/commissions/commissions/",
+      "time": 0.057375192642211914,
+      "status": 200
+    },
+    {
+      "endpoint": "GET /api/v1/commissions/commission-rules/",
+      "time": 0.02491021156311035,
+      "status": 404
+    },
+    {
+      "endpoint": "GET /api/v1/payments/agent-payments/",
+      "time": 0.021244287490844727,
+      "status": 404
+    },
+    {
+      "endpoint": "GET /api/v1/payments/payment-methods/",
+      "time": 0.02165365219116211,
+      "status": 404
+    },
+    {
+      "endpoint": "GET /api/v1/reports/",
+      "time": 0.021640539169311523,
+      "status": 200
+    },
+    {
+      "endpoint": "GET /api/v1/quickbooks/",
+      "time": 0.03059530258178711,
+      "status": 200
+    },
+    {
+      "endpoint": "GET /api/v1/referrals/referrals/",
+      "time": 0.017600536346435547,
+      "status": 404
+    },
+    {
+      "endpoint": "GET /api/v1/testimonials/testimonials/",
+      "time": 0.019504547119140625,
+      "status": 404
+    },
+    {
+      "endpoint": "POST /api/v1/agents/agents/",
+      "time": 0.03754162788391113,
+      "status": 400
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Subscription Cancellation Confirmed{% endblock %}
+
+{% block content %}
+<h1>Your Subscription Has Been Cancelled</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p>We're sorry to see you go. Your ReAnalytics subscription has been cancelled as requested.</p>
+
+<div class="warning-box">
+    <p style="margin: 0;"><strong>Cancellation Confirmed</strong></p>
+</div>
+
+<h2>What This Means</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Cancelled Plan:</td>
+        <td class="value">{{ subscription.plan.name }}</td>
+    </tr>
+    <tr>
+        <td class="label">Cancellation Date:</td>
+        <td class="value">{{ subscription.cancelled_at|date:"F d, Y" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Access Until:</td>
+        <td class="value"><strong>{{ end_date|date:"F d, Y" }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #ff1f8f;">Cancelled</span></td>
+    </tr>
+</table>
+
+<div class="info-box">
+    <p style="margin: 0;"><strong>Good news!</strong> You'll continue to have access to all courses and features until <strong>{{ end_date|date:"F d, Y" }}</strong>. Make the most of your remaining time!</p>
+</div>
+
+<h2>We'd Love Your Feedback</h2>
+
+<p>Your feedback helps us improve ReAnalytics for everyone. Would you mind sharing why you decided to cancel? It'll only take a minute:</p>
+
+<p style="text-align: center;">
+    <a href="{{ feedback_url }}" class="button">Share Feedback</a>
+</p>
+
+<h2>Changed Your Mind?</h2>
+
+<p>You can reactivate your subscription anytime before {{ end_date|date:"F d, Y" }} to continue enjoying uninterrupted access:</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/subscription/reactivate" class="button button-secondary" style="color: #ffffff !important;">Reactivate Subscription</a>
+</p>
+
+<div class="success-box">
+    <p style="margin-bottom: 10px;"><strong>What You'll Miss:</strong></p>
+    <ul style="margin: 0;">
+        <li>Unlimited access to 100+ courses</li>
+        <li>New courses and content updates</li>
+        <li>Downloadable resources and materials</li>
+        <li>Community forums and discussions</li>
+        <li>Priority support from our team</li>
+        <li>Certificates of completion</li>
+    </ul>
+</div>
+
+<h2>What Happens Next?</h2>
+
+<ul>
+    <li><strong>Now - {{ end_date|date:"M d, Y" }}:</strong> Full access to all courses and features</li>
+    <li><strong>After {{ end_date|date:"M d, Y" }}:</strong> Access will be automatically downgraded to free tier</li>
+    <li><strong>Your Progress:</strong> All your course progress and certificates will be saved</li>
+    <li><strong>No Charges:</strong> You won't be charged again unless you resubscribe</li>
+</ul>
+
+<h2>Stay Connected</h2>
+
+<p>Even without a subscription, you can still:</p>
+
+<ul>
+    <li>Access free courses and resources</li>
+    <li>Participate in community discussions</li>
+    <li>Receive our newsletter with tips and updates</li>
+    <li>Return anytime to resubscribe</li>
+</ul>
+
+<h2>Need Help?</h2>
+
+<p>If you cancelled by mistake or have questions, please contact us:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:support@reanalytics.com">support@reanalytics.com</a></li>
+    <li><strong>Help Center:</strong> <a href="{{ frontend_url }}/support">Support Center</a></li>
+</ul>
+
+<p>Thank you for being part of the ReAnalytics community. We hope to see you again soon!</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

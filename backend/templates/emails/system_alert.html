@@ -1,0 +1,171 @@
+{% extends "emails/base.html" %}
+
+{% block title %}{{ alert_title|default:"System Alert" }}{% endblock %}
+
+{% block content %}
+{% if alert_level == "error" or alert_level == "critical" %}
+    <h1 style="color: #ff1f8f;">{{ alert_title|default:"Critical System Alert" }}</h1>
+{% elif alert_level == "warning" %}
+    <h1 style="color: #f9ed32;">{{ alert_title|default:"System Warning" }}</h1>
+{% else %}
+    <h1>{{ alert_title|default:"System Notification" }}</h1>
+{% endif %}
+
+<p>Hi Administrator,</p>
+
+<p>{{ message|default:"A system event requires your attention." }}</p>
+
+{% if alert_level == "error" or alert_level == "critical" %}
+<div class="warning-box">
+    <p style="margin: 0;"><strong>⚠️ {{ alert_level|upper }} ALERT</strong></p>
+</div>
+{% elif alert_level == "warning" %}
+<div class="alert-box">
+    <p style="margin: 0;"><strong>⚠️ WARNING</strong></p>
+</div>
+{% elif alert_level == "success" %}
+<div class="success-box">
+    <p style="margin: 0;"><strong>✓ SUCCESS</strong></p>
+</div>
+{% else %}
+<div class="info-box">
+    <p style="margin: 0;"><strong>ℹ️ INFORMATION</strong></p>
+</div>
+{% endif %}
+
+<h2>Alert Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Alert Type:</td>
+        <td class="value">
+            {% if alert_level == "error" or alert_level == "critical" %}
+                <span style="color: #ff1f8f; font-weight: bold;">{{ alert_level|upper }}</span>
+            {% elif alert_level == "warning" %}
+                <span style="color: #f9ed32; font-weight: bold;">{{ alert_level|upper }}</span>
+            {% elif alert_level == "success" %}
+                <span style="color: #00d084; font-weight: bold;">{{ alert_level|upper }}</span>
+            {% else %}
+                <span style="color: #3b4cca; font-weight: bold;">{{ alert_level|upper|default:"INFO" }}</span>
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td class="label">Timestamp:</td>
+        <td class="value">{% now "F d, Y - g:i A T" %}</td>
+    </tr>
+    {% if details.source %}
+    <tr>
+        <td class="label">Source:</td>
+        <td class="value">{{ details.source }}</td>
+    </tr>
+    {% endif %}
+    {% if details.environment %}
+    <tr>
+        <td class="label">Environment:</td>
+        <td class="value">{{ details.environment }}</td>
+    </tr>
+    {% endif %}
+    {% if details.severity %}
+    <tr>
+        <td class="label">Severity:</td>
+        <td class="value">{{ details.severity }}</td>
+    </tr>
+    {% endif %}
+</table>
+
+{% if details %}
+<h2>Additional Information</h2>
+
+<div class="info-box">
+    {% for key, value in details.items %}
+        {% if key != "source" and key != "environment" and key != "severity" and key != "action_required" and key != "resolution_steps" %}
+        <p style="margin: 5px 0;"><strong>{{ key|title }}:</strong> {{ value }}</p>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if details.action_required %}
+<h2 style="color: #ff1f8f;">Action Required</h2>
+
+<div class="warning-box">
+    <p style="margin: 0;">{{ details.action_required }}</p>
+</div>
+{% endif %}
+
+{% if details.resolution_steps %}
+<h2>Resolution Steps</h2>
+
+<div class="info-box">
+    {% if details.resolution_steps is iterable and details.resolution_steps is not string %}
+    <ol style="margin: 0; padding-left: 20px;">
+        {% for step in details.resolution_steps %}
+        <li style="margin: 5px 0;">{{ step }}</li>
+        {% endfor %}
+    </ol>
+    {% else %}
+    <p style="margin: 0;">{{ details.resolution_steps }}</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if details.affected_users %}
+<h2>Impact</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Affected Users:</td>
+        <td class="value">{{ details.affected_users }}</td>
+    </tr>
+    {% if details.affected_services %}
+    <tr>
+        <td class="label">Affected Services:</td>
+        <td class="value">{{ details.affected_services }}</td>
+    </tr>
+    {% endif %}
+    {% if details.estimated_resolution %}
+    <tr>
+        <td class="label">Estimated Resolution:</td>
+        <td class="value">{{ details.estimated_resolution }}</td>
+    </tr>
+    {% endif %}
+</table>
+{% endif %}
+
+{% if details.error_message %}
+<h2>Error Details</h2>
+
+<div class="warning-box">
+    <p style="margin: 0; font-family: 'Courier New', monospace; font-size: 14px; word-break: break-all;">{{ details.error_message }}</p>
+</div>
+{% endif %}
+
+{% if details.stack_trace %}
+<h2>Stack Trace</h2>
+
+<div style="background-color: #2d2d2d; color: #ffffff; padding: 15px; border-radius: 5px; overflow-x: auto;">
+    <pre style="margin: 0; font-family: 'Courier New', monospace; font-size: 12px; white-space: pre-wrap; word-break: break-all;">{{ details.stack_trace }}</pre>
+</div>
+{% endif %}
+
+<h2>System Resources</h2>
+
+<ul>
+    <li><strong>Admin Dashboard:</strong> <a href="{{ frontend_url }}/admin">{{ frontend_url }}/admin</a></li>
+    <li><strong>System Logs:</strong> <a href="{{ frontend_url }}/admin/logs">View Logs</a></li>
+    <li><strong>Monitoring:</strong> <a href="{{ frontend_url }}/admin/monitoring">System Status</a></li>
+    <li><strong>Support:</strong> <a href="mailto:tech@reanalytics.com">tech@reanalytics.com</a></li>
+</ul>
+
+{% if alert_level == "error" or alert_level == "critical" %}
+<p style="color: #ff1f8f;"><strong>This alert requires immediate attention. Please investigate and resolve as soon as possible.</strong></p>
+{% endif %}
+
+<p>Best regards,<br>
+<strong>ReAnalytics System Monitoring</strong></p>
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on system alerts #}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Verify Your Email Address{% endblock %}
+
+{% block content %}
+<h1>Hi {{ user.first_name|default:"there" }},</h1>
+
+<p>Thanks for signing up with ReAnalytics & Consulting! To complete your registration and activate your account, please verify your email address.</p>
+
+<div class="info-box">
+    <p style="margin: 0;"><strong>Email Address:</strong> {{ user.email }}</p>
+</div>
+
+<p style="text-align: center;">
+    <a href="{{ verification_url }}" class="button">Verify Email Address</a>
+</p>
+
+<p>By verifying your email, you'll be able to:</p>
+
+<ul>
+    <li>Access all courses and learning materials</li>
+    <li>Receive important account notifications</li>
+    <li>Reset your password if needed</li>
+    <li>Participate in our community</li>
+    <li>Apply to become an agent and earn commissions</li>
+</ul>
+
+<div class="alert-box">
+    <p style="margin: 0;"><strong>⏰ This verification link expires in {{ expiration_hours|default:24 }} hours.</strong></p>
+</div>
+
+<h2>Didn't request this?</h2>
+
+<p>If you didn't create an account with ReAnalytics, you can safely ignore this email. Your email address will not be used without verification.</p>
+
+<div class="divider"></div>
+
+<p style="font-size: 14px; color: #666666;">
+    <strong>Having trouble with the button?</strong><br>
+    Copy and paste this URL into your browser:<br>
+    <a href="{{ verification_url }}" style="color: #3b4cca; word-break: break-all;">{{ verification_url }}</a>
+</p>
+{% endblock %}

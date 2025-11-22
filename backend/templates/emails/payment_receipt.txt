@@ -1,0 +1,73 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+COMMISSION PAYMENT RECEIVED
+
+Hi {{ agent.user.first_name|default:"there" }},
+
+Great news! Your commission payment has been processed and is on its way to you.
+
+*** ${{ total_amount|floatformat:2 }} PAYMENT AMOUNT ***
+
+================================================================================
+PAYMENT DETAILS
+================================================================================
+
+Payment ID: #{{ payment.id }}
+Payment Date: {{ payment.created_at|date:"F d, Y" }}
+Payment Method: {{ agent.payment_method|default:"Bank Transfer" }}
+Processing Time: 3-5 business days
+Status: Processed
+
+================================================================================
+COMMISSIONS INCLUDED
+================================================================================
+{% for commission in commissions %}
+Transaction #{{ commission.transaction.transaction_number }} - Level {{ commission.level }}
+Date: {{ commission.created_at|date:"M d, Y" }}
+Amount: ${{ commission.amount|floatformat:2 }}
+
+{% endfor %}
+--------------------------------------------------------------------------------
+TOTAL PAYMENT: ${{ total_amount|floatformat:2 }}
+================================================================================
+
+PAYMENT SUMMARY
+
+Number of Commissions: {{ commissions|length }}
+Payment Period: {{ payment.period_start|date:"M d" }} - {{ payment.period_end|date:"M d, Y" }}
+Total Lifetime Earnings: ${{ agent.total_paid|floatformat:2 }}
+
+================================================================================
+WHAT'S NEXT?
+================================================================================
+
+Your payment is being processed and should arrive within 3-5 business days.
+You can track all your payments and commissions in your agent dashboard.
+
+View payment history: {{ dashboard_url }}/agent/payments
+
+================================================================================
+KEEP EARNING
+================================================================================
+
+Continue sharing ReAnalytics courses with your network to earn more commissions.
+
+Your current pending balance: ${{ agent.pending_payout|default:"0.00"|floatformat:2 }}
+Your Referral Code: {{ agent.code }}
+
+================================================================================
+QUESTIONS?
+================================================================================
+
+If you have any questions about this payment, please contact our agent support
+team:
+
+Email: agents@reanalytics.com
+Reference: Payment #{{ payment.id }}
+
+Thank you for being a valued member of the ReAnalytics agent network!
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

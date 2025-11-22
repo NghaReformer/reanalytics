@@ -1,0 +1,82 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Second Notice: Payment Required{% endblock %}
+
+{% block content %}
+<h1>Second Notice: Payment Failed</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p>This is a second reminder that we're unable to process your ReAnalytics subscription payment. We want to make sure you don't lose access to your courses and learning progress.</p>
+
+<div class="warning-box">
+    <p style="margin: 0;"><strong>⚠️ Urgent:</strong> Your subscription payment is now {{ days_overdue }} days overdue. Please update your payment method immediately.</p>
+</div>
+
+<h2>Account Status</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Subscription Plan:</td>
+        <td class="value">{{ subscription.plan.name }}</td>
+    </tr>
+    <tr>
+        <td class="label">Amount Due:</td>
+        <td class="value"><strong style="color: #ff1f8f;">${{ amount_due|floatformat:2 }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Days Overdue:</td>
+        <td class="value"><strong>{{ days_overdue }} days</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #ff1f8f;">Payment Pending</span></td>
+    </tr>
+</table>
+
+<h2>Update Payment Now</h2>
+
+<p>To keep your subscription active and maintain access to all courses, please update your payment method now:</p>
+
+<p style="text-align: center;">
+    <a href="{{ update_payment_url }}" class="button button-warning">Update Payment Method</a>
+</p>
+
+<div class="warning-box">
+    <p style="margin-bottom: 10px;"><strong>What Happens If Payment Isn't Updated:</strong></p>
+    <ul style="margin: 0;">
+        <li>Your access to premium courses may be restricted</li>
+        <li>You won't be able to download new materials</li>
+        <li>Your subscription may be cancelled</li>
+        <li>Your learning progress will be preserved</li>
+    </ul>
+</div>
+
+<h2>Common Payment Issues</h2>
+
+<ul>
+    <li><strong>Expired Card:</strong> Check if your payment card has expired</li>
+    <li><strong>Insufficient Funds:</strong> Ensure your account has sufficient balance</li>
+    <li><strong>Billing Address:</strong> Verify your billing address is up to date</li>
+    <li><strong>Card Declined:</strong> Contact your bank if your card was declined</li>
+</ul>
+
+<h2>Need Assistance?</h2>
+
+<p>If you're having trouble updating your payment or need to discuss payment options, please contact our billing team:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:billing@reanalytics.com">billing@reanalytics.com</a></li>
+    <li><strong>Phone:</strong> Available in Help Center</li>
+    <li><strong>Live Chat:</strong> <a href="{{ frontend_url }}/support">Support Center</a></li>
+</ul>
+
+<p>We're committed to helping you continue your learning journey with ReAnalytics.</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Billing Team</strong></p>
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

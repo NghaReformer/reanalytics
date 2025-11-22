@@ -1,0 +1,95 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Transaction Confirmation - Order #{{ transaction.transaction_number }}{% endblock %}
+
+{% block content %}
+<h1>Thank You for Your Purchase!</h1>
+
+<p>Hi {{ customer.first_name|default:"there" }},</p>
+
+<p>We're excited to confirm your purchase from ReAnalytics & Consulting. Your order has been processed successfully, and you now have access to your purchased items.</p>
+
+<div class="success-box">
+    <p style="margin: 0;"><strong>✓ Payment Received - Order Confirmed</strong></p>
+</div>
+
+<h2>Order Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Transaction Number:</td>
+        <td class="value"><strong>#{{ transaction.transaction_number }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Date:</td>
+        <td class="value">{{ transaction.created_at|date:"F d, Y" }} at {{ transaction.created_at|time:"g:i A" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Payment Method:</td>
+        <td class="value">{{ transaction.payment_method|default:"Card" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #00d084;">{{ transaction.status|default:"Completed" }}</span></td>
+    </tr>
+</table>
+
+<h2>Items Purchased</h2>
+
+<table class="details-table">
+    <thead>
+        <tr style="background-color: #f8f9fa;">
+            <td class="label" style="border-bottom: 2px solid #3b4cca;"><strong>Item</strong></td>
+            <td class="value" style="border-bottom: 2px solid #3b4cca; text-align: right;"><strong>Price</strong></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td class="label">
+                <strong>{{ item.name }}</strong>
+                {% if item.description %}
+                <br><span style="font-weight: normal; font-size: 14px; color: #666;">{{ item.description }}</span>
+                {% endif %}
+            </td>
+            <td class="value" style="text-align: right;">${{ item.price|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="border-top: 2px solid #3b4cca; background-color: #f8f9fa;">
+            <td class="label"><strong>Total Amount</strong></td>
+            <td class="value" style="text-align: right;"><strong style="font-size: 18px; color: #3b4cca;">${{ transaction.amount|floatformat:2 }}</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>What's Next?</h2>
+
+<p>Your purchased courses are now available in your account. Start learning right away!</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/dashboard" class="button">Go to Dashboard</a>
+</p>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>Quick Access:</strong></p>
+    <ul style="margin: 0;">
+        <li><strong>View Courses:</strong> <a href="{{ frontend_url }}/my-courses">My Courses</a></li>
+        <li><strong>Download Receipt:</strong> <a href="{{ frontend_url }}/transactions/{{ transaction.transaction_number }}">View Transaction</a></li>
+        <li><strong>Get Support:</strong> <a href="{{ frontend_url }}/support">Help Center</a></li>
+    </ul>
+</div>
+
+<h2>Need Help?</h2>
+
+<p>If you have any questions about your purchase or need assistance getting started, our support team is here to help:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:support@reanalytics.com">support@reanalytics.com</a></li>
+    <li><strong>Reference:</strong> Transaction #{{ transaction.transaction_number }}</li>
+</ul>
+
+<p>Thank you for choosing ReAnalytics & Consulting. We're committed to your success!</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

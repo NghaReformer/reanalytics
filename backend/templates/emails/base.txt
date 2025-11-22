@@ -1,0 +1,28 @@
+{% block header %}
+================================================================================
+                    ReAnalytics & Consulting
+         Empowering Professionals Through Data Excellence
+================================================================================
+{% endblock %}
+
+{% block content %}
+{# Plain text content goes here #}
+{% endblock %}
+
+{% block footer %}
+================================================================================
+
+About ReAnalytics: {{ frontend_url|default:'https://reanalytics.com' }}/about
+Browse Courses: {{ frontend_url|default:'https://reanalytics.com' }}/courses
+Contact Us: {{ frontend_url|default:'https://reanalytics.com' }}/contact
+Get Support: {{ frontend_url|default:'https://reanalytics.com' }}/support
+
+{% block unsubscribe %}Unsubscribe: {{ unsubscribe_url|default:'Contact support to unsubscribe' }}
+{% endblock %}Email Preferences: {{ frontend_url|default:'https://reanalytics.com' }}/settings
+
+You're receiving this email because you have an account with ReAnalytics.
+
+Copyright {% now "Y" %} ReAnalytics & Consulting. All rights reserved.
+
+================================================================================
+{% endblock %}

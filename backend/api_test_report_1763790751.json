@@ -1,0 +1,561 @@
+{
+  "summary": {
+    "total_tests": 54,
+    "successful": 37,
+    "failed": 17,
+    "success_rate": "68.5%",
+    "by_status_code": {
+      "200": 36,
+      "404": 2,
+      "400": 2,
+      "403": 3,
+      "201": 1,
+      "500": 10
+    },
+    "average_response_time_ms": "175.19",
+    "duration_seconds": 9.489693
+  },
+  "created_resources": {},
+  "test_results": [
+    {
+      "endpoint": "/api/v1/core/health/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "1070.98",
+      "error_message": "",
+      "notes": "Health check",
+      "response_preview": "{'status': 'healthy', 'timestamp': '2025-11-22T05:52:21.628268+00:00', 'checks': {'database': {'status': 'healthy', 'message': 'Database connection successful'}, 'redis': {'status': 'healthy', 'messag"
+    },
+    {
+      "endpoint": "/api/v1/core/live/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "40.88",
+      "error_message": "",
+      "notes": "Liveness probe",
+      "response_preview": "{'status': 'alive', 'timestamp': '2025-11-22T05:52:22.689159+00:00'}"
+    },
+    {
+      "endpoint": "/api/v1/core/ready/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "45.07",
+      "error_message": "",
+      "notes": "Readiness probe",
+      "response_preview": "{'status': 'ready'}"
+    },
+    {
+      "endpoint": "/api/v1/auth/users/me/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "40.04",
+      "error_message": "",
+      "notes": "Current user profile",
+      "response_preview": "{'id': '54189779-c45a-4efa-9ec2-c201bce8ce87', 'email': 'ngha@reanalytics.com', 'first_name': 'Ngha', 'last_name': 'Ndze Mbuh', 'full_name': 'Ngha Ndze Mbuh', 'phone': '', 'avatar_url': '', 'timezone'"
+    },
+    {
+      "endpoint": "/api/v1/auth/users/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "53.26",
+      "error_message": "",
+      "notes": "List all users",
+      "response_preview": "{'count': 1, 'next': None, 'previous': None, 'results': [{'id': '54189779-c45a-4efa-9ec2-c201bce8ce87', 'email': 'ngha@reanalytics.com', 'first_name': 'Ngha', 'last_name': 'Ndze Mbuh', 'full_name': 'N"
+    },
+    {
+      "endpoint": "/api/v1/auth/roles/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "38.58",
+      "error_message": "",
+      "notes": "List roles",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/auth/user-roles/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "53.98",
+      "error_message": "",
+      "notes": "List user-role assignments",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/core/branding/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "59.27",
+      "error_message": "",
+      "notes": "Branding config",
+      "response_preview": "{'id': 1, 'company_name': 'ReAnalytics & Consulting', 'company_legal_name': '', 'tagline': '', 'description': '', 'primary_color': '#3b4cca', 'secondary_color': '#f9ed32', 'accent_color_1': '#ff1f8f',"
+    },
+    {
+      "endpoint": "/api/v1/core/branding/public/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "44.48",
+      "error_message": "",
+      "notes": "Public branding config",
+      "response_preview": "{'company_name': 'ReAnalytics & Consulting', 'tagline': '', 'description': '', 'primary_color': '#3b4cca', 'secondary_color': '#f9ed32', 'accent_color_1': '#ff1f8f', 'accent_color_2': '#00d084', 'logo"
+    },
+    {
+      "endpoint": "/api/v1/core/config/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "59.59",
+      "error_message": "",
+      "notes": "System config",
+      "response_preview": "{'id': 1, 'default_commission_level_1_rate': '10.0000', 'default_commission_level_2_rate': '5.0000', 'default_commission_level_3_rate': '2.0000', 'default_commission_level_4_rate': None, 'default_comm"
+    },
+    {
+      "endpoint": "/api/v1/core/config/public/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "43.39",
+      "error_message": "",
+      "notes": "Public config",
+      "response_preview": "{'default_timezone': 'UTC', 'default_language': 'en', 'default_currency': 'USD', 'date_format': 'YYYY-MM-DD', 'time_format': 'HH:mm:ss', 'enable_referral_system': True, 'enable_testimonials': True, 'e"
+    },
+    {
+      "endpoint": "/api/v1/core/config/commission-rates/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "50.33",
+      "error_message": "",
+      "notes": "Commission rates config",
+      "response_preview": "{'level_1_rate': 10.0, 'level_2_rate': 5.0, 'level_3_rate': 2.0, 'level_4_rate': None, 'level_5_rate': None, 'max_levels': 3, 'minimum_payout': 10.0, 'payout_frequency': 'weekly'}"
+    },
+    {
+      "endpoint": "/api/v1/agents/agents/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "53.60",
+      "error_message": "",
+      "notes": "List all agents",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/agents/agents/dashboard/",
+      "method": "GET",
+      "status_code": 404,
+      "success": false,
+      "response_time_ms": "37.74",
+      "error_message": "Expected 200, got 404",
+      "notes": "Agent dashboard",
+      "response_preview": "{'detail': 'You are not registered as an agent.'}"
+    },
+    {
+      "endpoint": "/api/v1/agents/agents/me/",
+      "method": "GET",
+      "status_code": 404,
+      "success": false,
+      "response_time_ms": "33.80",
+      "error_message": "Expected 200, got 404",
+      "notes": "Current agent profile",
+      "response_preview": "{'detail': 'You are not registered as an agent.'}"
+    },
+    {
+      "endpoint": "/api/v1/agents/agent-relationships/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "42.19",
+      "error_message": "",
+      "notes": "List agent relationships",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/agents/agents/",
+      "method": "POST",
+      "status_code": 400,
+      "success": false,
+      "response_time_ms": "42.27",
+      "error_message": "Expected 201, got 400",
+      "notes": "Create new agent",
+      "response_preview": "{'user': ['This field is required.'], 'tier_level': ['A valid integer is required.']}"
+    },
+    {
+      "endpoint": "/api/v1/customers/customers/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "75.77",
+      "error_message": "",
+      "notes": "List all customers",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/customers/customers/stats/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "782.22",
+      "error_message": "",
+      "notes": "Customer statistics",
+      "response_preview": "{'total_customers': 0, 'active_customers': 0, 'inactive_customers': 0, 'by_type': {}, 'by_payment_status': {}, 'total_lifetime_value': 0, 'total_outstanding': 0, 'agent_applications': {'pending': 0, '"
+    },
+    {
+      "endpoint": "/api/v1/customers/customers/by_agent/",
+      "method": "GET",
+      "status_code": 403,
+      "success": false,
+      "response_time_ms": "52.59",
+      "error_message": "Expected 200, got 403",
+      "notes": "Customers by agent",
+      "response_preview": "{'detail': 'You are not registered as an agent.'}"
+    },
+    {
+      "endpoint": "/api/v1/customers/customers/",
+      "method": "POST",
+      "status_code": 201,
+      "success": true,
+      "response_time_ms": "75.47",
+      "error_message": "",
+      "notes": "Create new customer",
+      "response_preview": "{'user': None, 'first_name': 'Jane', 'last_name': 'Smith', 'email': 'customer_1763790744@test.com', 'phone': '+1987654321', 'date_of_birth': None, 'gender': '', 'country': None, 'region_1': None, 'reg"
+    },
+    {
+      "endpoint": "/api/v1/customers/customer-locations/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "884.01",
+      "error_message": "",
+      "notes": "List customer locations",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/customers/customer-satisfaction/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "58.79",
+      "error_message": "",
+      "notes": "List customer satisfaction surveys",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/products/product-categories/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "46.46",
+      "error_message": "",
+      "notes": "List product categories",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/products/product-categories/",
+      "method": "POST",
+      "status_code": 400,
+      "success": false,
+      "response_time_ms": "44.03",
+      "error_message": "Expected 201, got 400",
+      "notes": "Create product category",
+      "response_preview": "{'slug': ['This field is required.']}"
+    },
+    {
+      "endpoint": "/api/v1/products/products/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "54.21",
+      "error_message": "",
+      "notes": "List all products",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/products/products/active/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "49.39",
+      "error_message": "",
+      "notes": "List active products",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/products/product-prices/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "44.25",
+      "error_message": "",
+      "notes": "List product prices",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/products/product-prices/current/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "58.07",
+      "error_message": "",
+      "notes": "Get current prices",
+      "response_preview": null
+    },
+    {
+      "endpoint": "/api/v1/subscriptions/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "287.01",
+      "error_message": "Expected 200, got 500",
+      "notes": "List all subscriptions",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>AttributeError\n          at /api/"
+    },
+    {
+      "endpoint": "/api/v1/subscriptions/global_statistics/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "708.62",
+      "error_message": "Expected 200, got 500",
+      "notes": "Global subscription statistics",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>AttributeError\n          at /api/"
+    },
+    {
+      "endpoint": "/api/v1/transactions/transactions/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "77.36",
+      "error_message": "",
+      "notes": "List all transactions",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/transactions/transactions/stats/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "62.42",
+      "error_message": "",
+      "notes": "Transaction statistics",
+      "response_preview": "{'total_transactions': 0, 'completed_transactions': 0, 'pending_transactions': 0, 'failed_transactions': 0, 'refunded_transactions': 0, 'total_revenue': 0.0, 'total_net_revenue': 0.0, 'by_type': {}, '"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commission-config-global/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "50.56",
+      "error_message": "",
+      "notes": "List global commission configs",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commission-config-global/current/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "74.12",
+      "error_message": "",
+      "notes": "Get current global config",
+      "response_preview": null
+    },
+    {
+      "endpoint": "/api/v1/commissions/commission-config-agent/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "48.83",
+      "error_message": "",
+      "notes": "List agent commission configs",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commissions/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "114.83",
+      "error_message": "",
+      "notes": "List all commissions",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commissions/stats/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "82.74",
+      "error_message": "",
+      "notes": "Commission statistics",
+      "response_preview": "{'total_commissions': 0, 'pending_commissions': 0, 'approved_commissions': 0, 'paid_commissions': 0, 'cancelled_commissions': 0, 'total_commission_amount': 0.0, 'total_paid_amount': 0.0, 'total_pendin"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commissions/my_earnings/",
+      "method": "GET",
+      "status_code": 403,
+      "success": false,
+      "response_time_ms": "66.80",
+      "error_message": "Expected 200, got 403",
+      "notes": "My earnings",
+      "response_preview": "{'detail': 'You are not registered as an agent.'}"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commission-payments/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "85.49",
+      "error_message": "",
+      "notes": "List commission payments",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/commissions/commission-payments/by_agent/",
+      "method": "GET",
+      "status_code": 403,
+      "success": false,
+      "response_time_ms": "43.56",
+      "error_message": "Expected 200, got 403",
+      "notes": "Payments by agent",
+      "response_preview": "{'detail': 'You are not registered as an agent.'}"
+    },
+    {
+      "endpoint": "/api/v1/payments/stripe/payments/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "54.68",
+      "error_message": "",
+      "notes": "List Stripe payments",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/payments/stripe/payments/payment_methods/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "39.65",
+      "error_message": "",
+      "notes": "List payment methods",
+      "response_preview": null
+    },
+    {
+      "endpoint": "/api/v1/payments/stripe/subscriptions/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "49.99",
+      "error_message": "",
+      "notes": "List Stripe subscriptions",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/payments/stripe/payouts/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "53.61",
+      "error_message": "",
+      "notes": "List Stripe payouts",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/payments/stripe/webhook-events/",
+      "method": "GET",
+      "status_code": 200,
+      "success": true,
+      "response_time_ms": "38.69",
+      "error_message": "",
+      "notes": "List webhook events",
+      "response_preview": "{'count': 0, 'next': None, 'previous': None, 'results': []}"
+    },
+    {
+      "endpoint": "/api/v1/audit/logs/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "625.29",
+      "error_message": "Expected 200, got 500",
+      "notes": "List audit logs",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/logs/my_activity/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "384.14",
+      "error_message": "Expected 200, got 500",
+      "notes": "My activity logs",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/logs/security_events/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "387.39",
+      "error_message": "Expected 200, got 500",
+      "notes": "Security events",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/logs/failed_actions/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "356.74",
+      "error_message": "Expected 200, got 500",
+      "notes": "Failed actions",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/logs/unreviewed_critical/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "458.73",
+      "error_message": "Expected 200, got 500",
+      "notes": "Unreviewed critical events",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/analytics/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "399.77",
+      "error_message": "Expected 200, got 500",
+      "notes": "Audit analytics",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/data-access/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "501.27",
+      "error_message": "Expected 200, got 500",
+      "notes": "Data access logs",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    },
+    {
+      "endpoint": "/api/v1/audit/data-access/my_access/",
+      "method": "GET",
+      "status_code": 500,
+      "success": false,
+      "response_time_ms": "373.26",
+      "error_message": "Expected 200, got 500",
+      "notes": "My data access",
+      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <title>ProgrammingError\n          at /ap"
+    }
+  ]
+}

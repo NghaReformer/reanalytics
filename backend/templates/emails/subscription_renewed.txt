@@ -1,0 +1,77 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+YOUR SUBSCRIPTION HAS BEEN RENEWED
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+Your ReAnalytics subscription has been successfully renewed. Thank you for
+continuing your learning journey with us!
+
+*** SUBSCRIPTION ACTIVE ***
+
+================================================================================
+SUBSCRIPTION DETAILS
+================================================================================
+
+Plan: {{ plan.name }}
+Billing Period: {{ subscription.current_period_start|date:"F d, Y" }} - {{ subscription.current_period_end|date:"F d, Y" }}
+Amount Charged: ${{ amount|floatformat:2 }}
+Payment Method: {{ subscription.payment_method|default:"Card ending in ****" }}
+Next Renewal Date: {{ next_billing_date|date:"F d, Y" }}
+
+================================================================================
+WHAT'S INCLUDED
+================================================================================
+
+Your {{ plan.name }} benefits:
+{% if plan.features %}{% for feature in plan.features %}
+- {{ feature }}{% endfor %}
+{% else %}
+- Unlimited access to all courses
+- New content added regularly
+- Download course materials
+- Priority support
+- Certificates of completion
+{% endif %}
+
+================================================================================
+CONTINUE LEARNING
+================================================================================
+
+Your subscription gives you unlimited access to our entire course library.
+Explore new courses and continue building your skills:
+
+Browse courses: {{ frontend_url }}/courses
+
+================================================================================
+MANAGE YOUR SUBSCRIPTION
+================================================================================
+
+You can manage your subscription, update payment methods, or change your plan
+anytime from your account settings:
+
+Manage subscription: {{ frontend_url }}/subscription
+
+RECEIPT DETAILS
+
+A detailed receipt has been sent to your email. You can also download your
+receipt from your billing history:
+
+View billing history: {{ frontend_url }}/billing
+
+================================================================================
+QUESTIONS?
+================================================================================
+
+If you have any questions about your subscription or billing, our support
+team is here to help:
+
+Email: billing@reanalytics.com
+Help Center: {{ frontend_url }}/support
+
+Thank you for being a valued member of the ReAnalytics community!
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

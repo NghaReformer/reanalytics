@@ -1,0 +1,68 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+SECOND NOTICE: PAYMENT FAILED
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+This is a second reminder that we're unable to process your ReAnalytics
+subscription payment. We want to make sure you don't lose access to your
+courses and learning progress.
+
+*** URGENT: Your subscription payment is now {{ days_overdue }} days overdue. Please update
+your payment method immediately. ***
+
+================================================================================
+ACCOUNT STATUS
+================================================================================
+
+Subscription Plan: {{ subscription.plan.name }}
+Amount Due: ${{ amount_due|floatformat:2 }}
+Days Overdue: {{ days_overdue }} days
+Status: Payment Pending
+
+================================================================================
+UPDATE PAYMENT NOW
+================================================================================
+
+To keep your subscription active and maintain access to all courses, please
+update your payment method now:
+
+{{ update_payment_url }}
+
+WHAT HAPPENS IF PAYMENT ISN'T UPDATED:
+
+- Your access to premium courses may be restricted
+- You won't be able to download new materials
+- Your subscription may be cancelled
+- Your learning progress will be preserved
+
+================================================================================
+COMMON PAYMENT ISSUES
+================================================================================
+
+- Expired Card: Check if your payment card has expired
+- Insufficient Funds: Ensure your account has sufficient balance
+- Billing Address: Verify your billing address is up to date
+- Card Declined: Contact your bank if your card was declined
+
+================================================================================
+NEED ASSISTANCE?
+================================================================================
+
+If you're having trouble updating your payment or need to discuss payment
+options, please contact our billing team:
+
+Email: billing@reanalytics.com
+Phone: Available in Help Center
+Live Chat: {{ frontend_url }}/support
+
+We're committed to helping you continue your learning journey with ReAnalytics.
+
+Best regards,
+The ReAnalytics Billing Team
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

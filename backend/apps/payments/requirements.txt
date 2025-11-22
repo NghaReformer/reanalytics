@@ -1,0 +1,11 @@
+# Stripe Payment Integration Requirements
+
+# Core Stripe library
+stripe==7.7.0
+
+# Already in main requirements (listing for reference)
+# Django>=4.2
+# djangorestframework>=3.14
+# celery>=5.3
+# redis>=5.0
+# psycopg2-binary>=2.9

@@ -1,0 +1,117 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Account Suspended - Payment Required{% endblock %}
+
+{% block content %}
+<h1 style="color: #ff1f8f;">Your Account Has Been Suspended</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p>Your ReAnalytics account has been suspended due to non-payment. All access to courses and premium features has been disabled.</p>
+
+<div class="warning-box" style="border: 3px solid #ff1f8f; background-color: #ffe5f0;">
+    <p style="margin: 0; font-size: 22px; color: #ff1f8f;"><strong>⛔ ACCOUNT SUSPENDED</strong></p>
+    <p style="margin: 10px 0 0 0; font-size: 16px;">Payment is {{ days_overdue }} days overdue. Immediate payment required to restore access.</p>
+</div>
+
+<h2>Suspended Account Details</h2>
+
+<table class="details-table" style="border: 3px solid #ff1f8f;">
+    <tr style="background-color: #ffe5f0;">
+        <td class="label">Previous Plan:</td>
+        <td class="value">{{ subscription.plan.name }}</td>
+    </tr>
+    <tr style="background-color: #ffe5f0;">
+        <td class="label">Outstanding Balance:</td>
+        <td class="value"><strong style="color: #ff1f8f; font-size: 24px;">${{ amount_due|floatformat:2 }}</strong></td>
+    </tr>
+    <tr style="background-color: #ffe5f0;">
+        <td class="label">Days Overdue:</td>
+        <td class="value"><strong style="color: #ff1f8f; font-size: 20px;">{{ days_overdue }} days</strong></td>
+    </tr>
+    <tr style="background-color: #ffe5f0;">
+        <td class="label">Suspension Date:</td>
+        <td class="value">{{ subscription.suspended_at|date:"F d, Y" }}</td>
+    </tr>
+    <tr style="background-color: #ff1f8f;">
+        <td class="label" style="color: #ffffff;"><strong>Account Status:</strong></td>
+        <td class="value" style="color: #ffffff;"><strong style="font-size: 18px;">SUSPENDED</strong></td>
+    </tr>
+</table>
+
+<h2 style="color: #ff1f8f;">Current Restrictions</h2>
+
+<div class="warning-box">
+    <p style="margin-bottom: 10px;"><strong>You currently cannot:</strong></p>
+    <ul style="margin: 0;">
+        <li>❌ Access any premium courses or content</li>
+        <li>❌ View or download course materials</li>
+        <li>❌ Watch course videos</li>
+        <li>❌ Participate in community forums</li>
+        <li>❌ Download or view certificates</li>
+        <li>❌ Contact support for course-related issues</li>
+        <li>❌ Enroll in new courses</li>
+    </ul>
+</div>
+
+<h2>Restore Your Account Now</h2>
+
+<p>You can restore full access to your account immediately by updating your payment method and settling the outstanding balance:</p>
+
+<p style="text-align: center; margin: 30px 0;">
+    <a href="{{ update_payment_url }}" class="button button-warning" style="font-size: 20px; padding: 20px 50px;">PAY NOW & RESTORE ACCESS</a>
+</p>
+
+<div class="success-box">
+    <p style="margin: 0;"><strong>✓ Instant Restoration:</strong> Once payment is processed, your account will be reactivated immediately and you'll regain full access to all courses and features.</p>
+</div>
+
+<h2>What Happens Next?</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label" style="width: 30%;"><strong>If you pay now:</strong></td>
+        <td class="value">Instant account restoration, full access to all courses, all your progress and certificates preserved</td>
+    </tr>
+    <tr>
+        <td class="label"><strong>If you don't pay:</strong></td>
+        <td class="value">Account remains suspended. After 30 more days of non-payment, your account may be permanently closed and all data deleted</td>
+    </tr>
+</table>
+
+<div class="warning-box">
+    <p style="margin: 0;"><strong>⚠️ Important:</strong> If your account remains suspended for 30 additional days, it will be permanently closed and all your course progress, certificates, and account data will be permanently deleted and cannot be recovered.</p>
+</div>
+
+<h2>Need Payment Assistance?</h2>
+
+<p>If you're unable to pay the full amount or need to discuss payment options, please contact our billing team immediately:</p>
+
+<div class="info-box">
+    <p style="margin: 0;">
+        <strong>Billing Support:</strong><br>
+        <strong>Email:</strong> <a href="mailto:collections@reanalytics.com" style="color: #3b4cca;">collections@reanalytics.com</a><br>
+        <strong>Subject:</strong> Account #{{ subscription.id }} - Suspended Account<br>
+        <strong>Include:</strong> Your preferred payment arrangement
+    </p>
+</div>
+
+<h2>Prefer to Close Your Account?</h2>
+
+<p>If you no longer wish to use ReAnalytics and want to close your account permanently, you can request account closure. <strong>Warning:</strong> This will permanently delete all your data.</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/account/close" style="color: #666666; font-size: 14px; text-decoration: underline;">Request Account Closure</a>
+</p>
+
+<div class="divider"></div>
+
+<p>We hope you'll choose to restore your account and continue your learning journey with ReAnalytics. All your progress is waiting for you.</p>
+
+<p>Sincerely,<br>
+<strong>The ReAnalytics Collections Team</strong></p>
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

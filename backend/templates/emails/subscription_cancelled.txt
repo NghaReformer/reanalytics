@@ -1,0 +1,86 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+YOUR SUBSCRIPTION HAS BEEN CANCELLED
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+We're sorry to see you go. Your ReAnalytics subscription has been cancelled
+as requested.
+
+*** CANCELLATION CONFIRMED ***
+
+================================================================================
+WHAT THIS MEANS
+================================================================================
+
+Cancelled Plan: {{ subscription.plan.name }}
+Cancellation Date: {{ subscription.cancelled_at|date:"F d, Y" }}
+Access Until: {{ end_date|date:"F d, Y" }}
+Status: Cancelled
+
+GOOD NEWS! You'll continue to have access to all courses and features until
+{{ end_date|date:"F d, Y" }}. Make the most of your remaining time!
+
+================================================================================
+WE'D LOVE YOUR FEEDBACK
+================================================================================
+
+Your feedback helps us improve ReAnalytics for everyone. Would you mind
+sharing why you decided to cancel? It'll only take a minute:
+
+Share feedback: {{ feedback_url }}
+
+================================================================================
+CHANGED YOUR MIND?
+================================================================================
+
+You can reactivate your subscription anytime before {{ end_date|date:"F d, Y" }} to continue
+enjoying uninterrupted access:
+
+Reactivate subscription: {{ frontend_url }}/subscription/reactivate
+
+WHAT YOU'LL MISS:
+
+- Unlimited access to 100+ courses
+- New courses and content updates
+- Downloadable resources and materials
+- Community forums and discussions
+- Priority support from our team
+- Certificates of completion
+
+================================================================================
+WHAT HAPPENS NEXT?
+================================================================================
+
+- Now - {{ end_date|date:"M d, Y" }}: Full access to all courses and features
+- After {{ end_date|date:"M d, Y" }}: Access will be automatically downgraded to free tier
+- Your Progress: All your course progress and certificates will be saved
+- No Charges: You won't be charged again unless you resubscribe
+
+================================================================================
+STAY CONNECTED
+================================================================================
+
+Even without a subscription, you can still:
+
+- Access free courses and resources
+- Participate in community discussions
+- Receive our newsletter with tips and updates
+- Return anytime to resubscribe
+
+================================================================================
+NEED HELP?
+================================================================================
+
+If you cancelled by mistake or have questions, please contact us:
+
+Email: support@reanalytics.com
+Help Center: {{ frontend_url }}/support
+
+Thank you for being part of the ReAnalytics community. We hope to see you
+again soon!
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

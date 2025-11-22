@@ -1,0 +1,99 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Urgent: Service Interruption Warning{% endblock %}
+
+{% block content %}
+<h1>Urgent: Service Interruption Warning</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p>Your ReAnalytics subscription payment is now significantly overdue. Without immediate action, your access to courses and premium features will be restricted.</p>
+
+<div class="warning-box">
+    <p style="margin: 0; font-size: 18px;"><strong>⚠️ URGENT ACTION REQUIRED</strong></p>
+    <p style="margin: 10px 0 0 0;">Your payment is {{ days_overdue }} days overdue. Update your payment method within 48 hours to avoid service interruption.</p>
+</div>
+
+<h2>Critical Account Status</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Subscription Plan:</td>
+        <td class="value">{{ subscription.plan.name }}</td>
+    </tr>
+    <tr>
+        <td class="label">Amount Due:</td>
+        <td class="value"><strong style="color: #ff1f8f; font-size: 20px;">${{ amount_due|floatformat:2 }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Days Overdue:</td>
+        <td class="value"><strong style="color: #ff1f8f;">{{ days_overdue }} days</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #ff1f8f; font-weight: bold;">PAYMENT OVERDUE</span></td>
+    </tr>
+</table>
+
+<h2>Immediate Action Required</h2>
+
+<p style="text-align: center; margin: 30px 0;">
+    <a href="{{ update_payment_url }}" class="button button-warning" style="font-size: 18px; padding: 18px 40px;">Update Payment Now</a>
+</p>
+
+<div class="warning-box">
+    <h3 style="margin-top: 0; color: #ff1f8f;">Service Restrictions in Effect</h3>
+    <p style="margin-bottom: 10px;"><strong>The following restrictions have been applied:</strong></p>
+    <ul style="margin: 0;">
+        <li>Limited access to premium courses</li>
+        <li>Unable to download new course materials</li>
+        <li>Community features restricted</li>
+        <li>Certificate generation suspended</li>
+    </ul>
+    <p style="margin-top: 15px; margin-bottom: 0;"><strong>Full suspension will occur if payment is not received within 48 hours.</strong></p>
+</div>
+
+<h2>Why This Happened</h2>
+
+<p>We've attempted to charge your payment method multiple times without success. This typically happens due to:</p>
+
+<ul>
+    <li>Expired or invalid payment card</li>
+    <li>Insufficient funds in account</li>
+    <li>Card issuer declining the transaction</li>
+    <li>Outdated billing information</li>
+</ul>
+
+<h2>Don't Lose Your Progress</h2>
+
+<div class="info-box">
+    <p style="margin: 0;"><strong>Your Learning Data is Safe:</strong> All your course progress, certificates, and account data are preserved. Update your payment to restore full access immediately.</p>
+</div>
+
+<h2>Need to Cancel Instead?</h2>
+
+<p>If you prefer to cancel your subscription, you can do so from your account settings. However, this will result in loss of access to all premium courses and features.</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/subscription/cancel" style="color: #666666; font-size: 14px;">Cancel Subscription</a>
+</p>
+
+<h2>Get Help Immediately</h2>
+
+<p><strong>Our billing team is standing by to assist you:</strong></p>
+
+<ul>
+    <li><strong>Priority Email:</strong> <a href="mailto:urgent@reanalytics.com">urgent@reanalytics.com</a></li>
+    <li><strong>Phone Support:</strong> Available in Help Center</li>
+    <li><strong>Live Chat:</strong> <a href="{{ frontend_url }}/support">Get Immediate Help</a></li>
+</ul>
+
+<p>We don't want you to lose access to your learning. Please take action now.</p>
+
+<p>Sincerely,<br>
+<strong>The ReAnalytics Billing Team</strong></p>
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

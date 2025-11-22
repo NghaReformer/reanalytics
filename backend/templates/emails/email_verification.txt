@@ -1,0 +1,30 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+Hi {{ user.first_name|default:"there" }},
+
+Thanks for signing up with ReAnalytics & Consulting! To complete your
+registration and activate your account, please verify your email address.
+
+Email Address: {{ user.email }}
+
+VERIFY YOUR EMAIL ADDRESS
+{{ verification_url }}
+
+By verifying your email, you'll be able to:
+
+- Access all courses and learning materials
+- Receive important account notifications
+- Reset your password if needed
+- Participate in our community
+- Apply to become an agent and earn commissions
+
+================================================================================
+IMPORTANT: This verification link expires in {{ expiration_hours|default:24 }} hours.
+================================================================================
+
+DIDN'T REQUEST THIS?
+
+If you didn't create an account with ReAnalytics, you can safely ignore this
+email. Your email address will not be used without verification.
+{% endblock %}

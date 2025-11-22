@@ -1,0 +1,91 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+THANK YOU FOR YOUR INTEREST
+
+Hi {{ customer.first_name|default:"there" }},
+
+Thank you for your interest in becoming a ReAnalytics Agent. We appreciate
+the time you took to submit your application.
+
+After careful review, we regret to inform you that we're unable to approve
+your agent application at this time.
+
+Application Status: Not Approved
+
+{% if reason %}
+================================================================================
+REASON FOR DECISION
+================================================================================
+
+{{ reason }}
+
+{% endif %}
+================================================================================
+WHAT THIS MEANS
+================================================================================
+
+While we're unable to approve your application at this time, this decision
+doesn't affect your access to ReAnalytics courses and learning materials. You
+can continue enjoying all the benefits of being a ReAnalytics member.
+
+================================================================================
+REAPPLICATION
+================================================================================
+
+We encourage you to reapply in the future. {% if reapply_date %}You may submit a new
+application after {{ reapply_date|date:"F d, Y" }}.{% else %}You may submit a new application
+after 90 days.{% endif %}
+
+BEFORE REAPPLYING, CONSIDER:
+
+- Building your presence in the ReAnalytics community
+- Completing more courses to deepen your expertise
+- Developing your professional network
+- Creating content related to data analytics or our course topics
+- Engaging with other learners in forums and discussions
+
+================================================================================
+CONTINUE YOUR LEARNING JOURNEY
+================================================================================
+
+While you're not currently an agent, you can still benefit from everything
+ReAnalytics has to offer:
+
+- Access to all enrolled courses
+- New course releases and updates
+- Community forums and discussions
+- Certificates of completion
+- Expert support and guidance
+
+Explore more courses: {{ frontend_url }}/courses
+
+================================================================================
+ALTERNATIVE OPPORTUNITIES
+================================================================================
+
+There are other ways to engage with the ReAnalytics community:
+
+GET INVOLVED:
+
+- Community Contributor: Share your knowledge in forums
+- Course Reviewer: Provide feedback on courses
+- Beta Tester: Test new features and courses
+- Success Story: Share your learning journey
+
+================================================================================
+QUESTIONS?
+================================================================================
+
+If you have questions about this decision or would like feedback on your
+application, please feel free to contact us:
+
+Email: agents@reanalytics.com
+Subject: Agent Application Inquiry
+
+We appreciate your interest in representing ReAnalytics and hope you'll
+continue to be an active member of our learning community.
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

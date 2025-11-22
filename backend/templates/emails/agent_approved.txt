@@ -1,0 +1,107 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+CONGRATULATIONS, {{ agent.user.first_name|default:"there" }}!
+
+We're thrilled to inform you that your application to become a ReAnalytics
+Agent has been APPROVED!
+
+*** YOU'RE NOW AN OFFICIAL REANALYTICS AGENT! ***
+
+================================================================================
+YOUR AGENT DETAILS
+================================================================================
+
+Agent Code: {{ agent.code }}
+Activation Date: {{ agent.created_at|date:"F d, Y" }}
+Status: ACTIVE
+Agent Level: {{ agent.level|default:"Standard" }} Agent
+
+================================================================================
+COMMISSION STRUCTURE
+================================================================================
+
+As a ReAnalytics agent, you'll earn commissions on all sales made through
+your referrals:
+
+YOUR COMMISSION RATES:
+{% if commission_rates %}{% for rate in commission_rates %}
+Level {{ rate.level }}{% if rate.level == 1 %} (Direct Sales){% endif %}: {{ rate.rate|floatformat:1 }}%{% endfor %}
+{% else %}
+Level 1 (Direct Sales): 20%
+Level 2: 10%
+Level 3: 5%
+{% endif %}
+
+================================================================================
+GETTING STARTED
+================================================================================
+
+Here's how to start earning commissions right away:
+
+STEP 1: ACCESS YOUR AGENT DASHBOARD
+Monitor your commissions, track referrals, and access marketing materials.
+
+Agent Dashboard: {{ dashboard_url }}/agent
+
+STEP 2: SHARE YOUR REFERRAL LINK
+Your unique referral code: {{ agent.code }}
+
+Share this code with your network to start earning commissions on all
+purchases made using your code.
+
+STEP 3: PROMOTE REANALYTICS COURSES
+Use our marketing materials, social media templates, and promotional content
+to effectively promote our courses.
+
+================================================================================
+AGENT RESOURCES
+================================================================================
+
+We've prepared comprehensive resources to help you succeed:
+
+- Marketing Materials: Banners, social media posts, and email templates
+- Agent Training: Best practices for promoting courses effectively
+- Analytics Dashboard: Real-time tracking of clicks and conversions
+- Promotional Codes: Special discount codes to share with your audience
+- Agent Community: Connect with other successful agents
+
+Access Agent Resources: {{ frontend_url }}/agent/resources
+
+================================================================================
+PAYMENT INFORMATION
+================================================================================
+
+Minimum Payout: $50.00
+Payment Schedule: Monthly (1st of each month)
+Payment Method: {{ agent.payment_method|default:"Bank Transfer (Update in settings)" }}
+Processing Time: 3-5 business days
+
+*** PRO TIP: Update your payment information in your agent settings to ensure
+smooth payouts when you reach the minimum threshold. ***
+
+================================================================================
+TERMS & CONDITIONS
+================================================================================
+
+Please review the Agent Terms & Conditions to understand your rights and
+responsibilities as a ReAnalytics agent:
+
+{{ frontend_url }}/terms/agent
+
+================================================================================
+NEED HELP?
+================================================================================
+
+Our agent support team is here to help you succeed:
+
+Email: agents@reanalytics.com
+Agent Support: {{ frontend_url }}/agent/support
+Community: {{ frontend_url }}/agent/community
+
+Welcome to the ReAnalytics Agent family! We're excited to have you on board
+and look forward to your success.
+
+Best regards,
+The ReAnalytics Agent Team
+{% endblock %}

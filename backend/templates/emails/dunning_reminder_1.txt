@@ -1,0 +1,59 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+PAYMENT ISSUE WITH YOUR SUBSCRIPTION
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+We attempted to process your subscription payment, but unfortunately it didn't
+go through. This is often just a temporary issue, like an expired card or
+insufficient funds.
+
+*** ACTION REQUIRED: Please update your payment method to continue your subscription. ***
+
+================================================================================
+PAYMENT DETAILS
+================================================================================
+
+Subscription Plan: {{ subscription.plan.name }}
+Amount Due: ${{ amount_due|floatformat:2 }}
+Failed Payment Date: {{ subscription.last_payment_attempt|date:"F d, Y" }}
+Days Overdue: {{ days_overdue }} days
+
+================================================================================
+UPDATE YOUR PAYMENT METHOD
+================================================================================
+
+To avoid any interruption to your service, please update your payment
+information now. It only takes a minute:
+
+{{ update_payment_url }}
+
+WHAT YOU'LL KEEP ACCESS TO:
+
+- Unlimited access to all courses
+- New content and course updates
+- Download course materials
+- Community forums and support
+- Certificates of completion
+
+================================================================================
+NEED HELP?
+================================================================================
+
+If you're experiencing technical difficulties or have questions about your
+payment, we're here to help:
+
+Email: billing@reanalytics.com
+Help Center: {{ frontend_url }}/support/billing
+
+We value your membership and want to ensure you continue enjoying ReAnalytics
+without interruption.
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

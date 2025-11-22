@@ -1,0 +1,65 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+CONGRATULATIONS, {{ agent.user.first_name|default:"there" }}!
+
+Great news! You've earned a new commission on a sale through your referral.
+
+*** ${{ commission.amount|floatformat:2 }} COMMISSION EARNED ***
+
+================================================================================
+COMMISSION DETAILS
+================================================================================
+
+Commission Type: {% if commission.level == 1 %}Direct Sale (Level 1){% elif commission.level == 2 %}Level 2 Commission{% elif commission.level == 3 %}Level 3 Commission{% else %}Level {{ commission.level }} Commission{% endif %}
+
+Transaction: #{{ transaction.transaction_number }}
+Sale Amount: ${{ transaction.amount|floatformat:2 }}
+Commission Rate: {{ commission.rate|floatformat:1 }}%
+Date Earned: {{ commission.created_at|date:"F d, Y" }} at {{ commission.created_at|time:"g:i A" }}
+Status: {{ commission.status|default:"Pending" }}
+
+================================================================================
+YOUR EARNINGS SUMMARY
+================================================================================
+
+Total Commissions Earned: ${{ agent.total_commissions|default:commission.amount|floatformat:2 }}
+Pending Payout: ${{ agent.pending_payout|default:commission.amount|floatformat:2 }}
+Total Paid Out: ${{ agent.total_paid|default:"0.00"|floatformat:2 }}
+
+================================================================================
+PAYMENT INFORMATION
+================================================================================
+
+Commissions are paid out on a regular schedule once your balance reaches the
+minimum payout threshold. Here's what you need to know:
+
+- Minimum Payout: $50.00
+- Payment Schedule: Monthly (1st of each month)
+- Payment Method: {{ agent.payment_method|default:"Bank Transfer" }}
+- Processing Time: 3-5 business days
+
+{% if agent.pending_payout|default:0 < 50 %}
+NOTE: You need ${{ 50|floatformat:2|add:"-"|add:agent.pending_payout|floatformat:2 }} more to reach the minimum payout threshold.
+{% else %}
+*** YOU'VE REACHED THE PAYOUT THRESHOLD! ***
+Your payment will be processed in the next payout cycle.
+{% endif %}
+
+================================================================================
+KEEP GROWING YOUR INCOME
+================================================================================
+
+Want to earn more? Share your unique referral link with friends, colleagues,
+and on social media:
+
+Your Referral Code: {{ agent.code }}
+Share this code with your network!
+
+View your agent dashboard: {{ dashboard_url }}/agent
+
+Thank you for being a valued ReAnalytics agent!
+
+Best regards,
+The ReAnalytics Team
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Agent Application Update{% endblock %}
+
+{% block content %}
+<h1>Thank You for Your Interest</h1>
+
+<p>Hi {{ customer.first_name|default:"there" }},</p>
+
+<p>Thank you for your interest in becoming a ReAnalytics Agent. We appreciate the time you took to submit your application.</p>
+
+<p>After careful review, we regret to inform you that we're unable to approve your agent application at this time.</p>
+
+<div class="info-box">
+    <p style="margin: 0;"><strong>Application Status:</strong> Not Approved</p>
+</div>
+
+{% if reason %}
+<h2>Reason for Decision</h2>
+
+<div class="alert-box">
+    <p style="margin: 0;">{{ reason }}</p>
+</div>
+{% endif %}
+
+<h2>What This Means</h2>
+
+<p>While we're unable to approve your application at this time, this decision doesn't affect your access to ReAnalytics courses and learning materials. You can continue enjoying all the benefits of being a ReAnalytics member.</p>
+
+<h2>Reapplication</h2>
+
+<p>We encourage you to reapply in the future. {% if reapply_date %}You may submit a new application after <strong>{{ reapply_date|date:"F d, Y" }}</strong>.{% else %}You may submit a new application after 90 days.{% endif %}</p>
+
+<div class="success-box">
+    <p style="margin-bottom: 10px;"><strong>Before Reapplying, Consider:</strong></p>
+    <ul style="margin: 0;">
+        <li>Building your presence in the ReAnalytics community</li>
+        <li>Completing more courses to deepen your expertise</li>
+        <li>Developing your professional network</li>
+        <li>Creating content related to data analytics or our course topics</li>
+        <li>Engaging with other learners in forums and discussions</li>
+    </ul>
+</div>
+
+<h2>Continue Your Learning Journey</h2>
+
+<p>While you're not currently an agent, you can still benefit from everything ReAnalytics has to offer:</p>
+
+<ul>
+    <li>Access to all enrolled courses</li>
+    <li>New course releases and updates</li>
+    <li>Community forums and discussions</li>
+    <li>Certificates of completion</li>
+    <li>Expert support and guidance</li>
+</ul>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/courses" class="button">Explore More Courses</a>
+</p>
+
+<h2>Alternative Opportunities</h2>
+
+<p>There are other ways to engage with the ReAnalytics community:</p>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>Get Involved:</strong></p>
+    <ul style="margin: 0;">
+        <li><strong>Community Contributor:</strong> Share your knowledge in forums</li>
+        <li><strong>Course Reviewer:</strong> Provide feedback on courses</li>
+        <li><strong>Beta Tester:</strong> Test new features and courses</li>
+        <li><strong>Success Story:</strong> Share your learning journey</li>
+    </ul>
+</div>
+
+<h2>Questions?</h2>
+
+<p>If you have questions about this decision or would like feedback on your application, please feel free to contact us:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:agents@reanalytics.com">agents@reanalytics.com</a></li>
+    <li><strong>Subject:</strong> Agent Application Inquiry</li>
+</ul>
+
+<p>We appreciate your interest in representing ReAnalytics and hope you'll continue to be an active member of our learning community.</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

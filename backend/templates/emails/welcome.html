@@ -1,0 +1,52 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Welcome to ReAnalytics & Consulting{% endblock %}
+
+{% block content %}
+<h1>Welcome to ReAnalytics, {{ user.first_name|default:"there" }}!</h1>
+
+<p>We're thrilled to have you join our community of data professionals and analytics enthusiasts. ReAnalytics & Consulting is your gateway to mastering data analytics, business intelligence, and consulting excellence.</p>
+
+<div class="success-box">
+    <p style="margin: 0;"><strong>Your account has been created successfully!</strong></p>
+</div>
+
+<h2>What's Next?</h2>
+
+<p><strong>1. Verify Your Email</strong><br>
+Please confirm your email address to activate your account and unlock all features.</p>
+
+<a href="{{ verification_url }}" class="button">Verify Email Address</a>
+
+<p><strong>2. Complete Your Profile</strong><br>
+Tell us more about yourself to help us personalize your learning experience.</p>
+
+<p><strong>3. Explore Our Courses</strong><br>
+Browse our comprehensive catalog of courses in data analytics, Python, R, SQL, Tableau, and more.</p>
+
+<a href="{{ frontend_url }}/courses" class="button button-secondary" style="color: #ffffff !important;">Browse Courses</a>
+
+<div class="info-box">
+    <h3 style="margin-top: 0; color: #3b4cca;">Quick Start Tips</h3>
+    <ul style="margin-bottom: 0;">
+        <li>Check out our free introductory courses to get started</li>
+        <li>Join our community forums to connect with other learners</li>
+        <li>Subscribe to our newsletter for expert tips and updates</li>
+        <li>Become an agent to earn commissions on course referrals</li>
+    </ul>
+</div>
+
+<h2>Need Help?</h2>
+
+<p>Our support team is here to help you get the most out of ReAnalytics. Feel free to reach out if you have any questions:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:support@reanalytics.com">support@reanalytics.com</a></li>
+    <li><strong>Help Center:</strong> <a href="{{ frontend_url }}/support">{{ frontend_url }}/support</a></li>
+</ul>
+
+<p>We're excited to be part of your analytics journey!</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+YOUR ACCOUNT HAS BEEN SUSPENDED
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+Your ReAnalytics account has been suspended due to non-payment. All access to
+courses and premium features has been disabled.
+
+================================================================================
+*** ACCOUNT SUSPENDED ***
+
+Payment is {{ days_overdue }} days overdue. Immediate payment required to restore access.
+================================================================================
+
+SUSPENDED ACCOUNT DETAILS
+
+Previous Plan: {{ subscription.plan.name }}
+Outstanding Balance: ${{ amount_due|floatformat:2 }}
+Days Overdue: {{ days_overdue }} days
+Suspension Date: {{ subscription.suspended_at|date:"F d, Y" }}
+Account Status: SUSPENDED
+
+================================================================================
+CURRENT RESTRICTIONS
+================================================================================
+
+You currently cannot:
+
+❌ Access any premium courses or content
+❌ View or download course materials
+❌ Watch course videos
+❌ Participate in community forums
+❌ Download or view certificates
+❌ Contact support for course-related issues
+❌ Enroll in new courses
+
+================================================================================
+RESTORE YOUR ACCOUNT NOW
+================================================================================
+
+You can restore full access to your account immediately by updating your
+payment method and settling the outstanding balance:
+
+PAY NOW & RESTORE ACCESS:
+{{ update_payment_url }}
+
+*** INSTANT RESTORATION: Once payment is processed, your account will be
+reactivated immediately and you'll regain full access to all courses and
+features. ***
+
+================================================================================
+WHAT HAPPENS NEXT?
+================================================================================
+
+IF YOU PAY NOW:
+- Instant account restoration
+- Full access to all courses
+- All your progress and certificates preserved
+
+IF YOU DON'T PAY:
+- Account remains suspended
+- After 30 more days of non-payment, your account may be permanently closed
+  and all data deleted
+
+*** IMPORTANT: If your account remains suspended for 30 additional days, it
+will be permanently closed and all your course progress, certificates, and
+account data will be permanently deleted and cannot be recovered. ***
+
+================================================================================
+NEED PAYMENT ASSISTANCE?
+================================================================================
+
+If you're unable to pay the full amount or need to discuss payment options,
+please contact our billing team immediately:
+
+Billing Support
+Email: collections@reanalytics.com
+Subject: Account #{{ subscription.id }} - Suspended Account
+Include: Your preferred payment arrangement
+
+================================================================================
+PREFER TO CLOSE YOUR ACCOUNT?
+================================================================================
+
+If you no longer wish to use ReAnalytics and want to close your account
+permanently, you can request account closure. WARNING: This will permanently
+delete all your data.
+
+Request account closure: {{ frontend_url }}/account/close
+
+================================================================================
+
+We hope you'll choose to restore your account and continue your learning
+journey with ReAnalytics. All your progress is waiting for you.
+
+Sincerely,
+The ReAnalytics Collections Team
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

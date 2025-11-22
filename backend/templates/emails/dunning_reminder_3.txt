@@ -1,0 +1,93 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+URGENT: SERVICE INTERRUPTION WARNING
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+Your ReAnalytics subscription payment is now significantly overdue. Without
+immediate action, your access to courses and premium features will be
+restricted.
+
+================================================================================
+*** URGENT ACTION REQUIRED ***
+
+Your payment is {{ days_overdue }} days overdue. Update your payment method within 48
+hours to avoid service interruption.
+================================================================================
+
+CRITICAL ACCOUNT STATUS
+
+Subscription Plan: {{ subscription.plan.name }}
+Amount Due: ${{ amount_due|floatformat:2 }}
+Days Overdue: {{ days_overdue }} days
+Status: PAYMENT OVERDUE
+
+================================================================================
+IMMEDIATE ACTION REQUIRED
+================================================================================
+
+Update your payment method now:
+
+{{ update_payment_url }}
+
+SERVICE RESTRICTIONS IN EFFECT
+
+The following restrictions have been applied:
+
+- Limited access to premium courses
+- Unable to download new course materials
+- Community features restricted
+- Certificate generation suspended
+
+*** FULL SUSPENSION WILL OCCUR IF PAYMENT IS NOT RECEIVED WITHIN 48 HOURS ***
+
+================================================================================
+WHY THIS HAPPENED
+================================================================================
+
+We've attempted to charge your payment method multiple times without success.
+This typically happens due to:
+
+- Expired or invalid payment card
+- Insufficient funds in account
+- Card issuer declining the transaction
+- Outdated billing information
+
+================================================================================
+DON'T LOSE YOUR PROGRESS
+================================================================================
+
+Your Learning Data is Safe: All your course progress, certificates, and
+account data are preserved. Update your payment to restore full access
+immediately.
+
+================================================================================
+NEED TO CANCEL INSTEAD?
+================================================================================
+
+If you prefer to cancel your subscription, you can do so from your account
+settings. However, this will result in loss of access to all premium courses
+and features.
+
+Cancel subscription: {{ frontend_url }}/subscription/cancel
+
+================================================================================
+GET HELP IMMEDIATELY
+================================================================================
+
+Our billing team is standing by to assist you:
+
+Priority Email: urgent@reanalytics.com
+Phone Support: Available in Help Center
+Live Chat: {{ frontend_url }}/support
+
+We don't want you to lose access to your learning. Please take action now.
+
+Sincerely,
+The ReAnalytics Billing Team
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

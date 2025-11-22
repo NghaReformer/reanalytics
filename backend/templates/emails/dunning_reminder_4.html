@@ -1,0 +1,109 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Final Warning: Account Suspension Imminent{% endblock %}
+
+{% block content %}
+<h1>Final Warning: Account Suspension Imminent</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p><strong>This is your final notice.</strong> Your ReAnalytics account will be suspended within 24 hours if payment is not received.</p>
+
+<div class="warning-box" style="border-left-width: 6px;">
+    <p style="margin: 0; font-size: 20px; color: #ff1f8f;"><strong>⚠️ FINAL WARNING</strong></p>
+    <p style="margin: 10px 0 0 0; font-size: 16px;"><strong>Account suspension in 24 hours</strong> if payment is not updated immediately.</p>
+</div>
+
+<h2>Critical Account Status</h2>
+
+<table class="details-table" style="border: 3px solid #ff1f8f;">
+    <tr style="background-color: #fff5f8;">
+        <td class="label">Subscription Plan:</td>
+        <td class="value">{{ subscription.plan.name }}</td>
+    </tr>
+    <tr style="background-color: #fff5f8;">
+        <td class="label">Amount Due:</td>
+        <td class="value"><strong style="color: #ff1f8f; font-size: 22px;">${{ amount_due|floatformat:2 }}</strong></td>
+    </tr>
+    <tr style="background-color: #fff5f8;">
+        <td class="label">Days Overdue:</td>
+        <td class="value"><strong style="color: #ff1f8f; font-size: 18px;">{{ days_overdue }} days</strong></td>
+    </tr>
+    <tr style="background-color: #fff5f8;">
+        <td class="label">Time Remaining:</td>
+        <td class="value"><strong style="color: #ff1f8f; font-size: 18px;">24 HOURS</strong></td>
+    </tr>
+    <tr style="background-color: #ff1f8f;">
+        <td class="label" style="color: #ffffff;"><strong>Status:</strong></td>
+        <td class="value" style="color: #ffffff;"><strong style="font-size: 16px;">PENDING SUSPENSION</strong></td>
+    </tr>
+</table>
+
+<h2 style="color: #ff1f8f;">Act Now to Save Your Account</h2>
+
+<p style="text-align: center; margin: 30px 0;">
+    <a href="{{ update_payment_url }}" class="button button-warning" style="font-size: 20px; padding: 20px 50px; animation: pulse 2s infinite;">UPDATE PAYMENT NOW</a>
+</p>
+
+<div class="warning-box">
+    <h3 style="margin-top: 0; color: #ff1f8f;">What Happens When Your Account is Suspended</h3>
+    <ul style="margin: 0;">
+        <li><strong>Immediate loss of access</strong> to all premium courses and content</li>
+        <li><strong>Unable to view</strong> course videos, materials, or resources</li>
+        <li><strong>Community access revoked</strong> - no forums or discussions</li>
+        <li><strong>Support tickets closed</strong> - limited support available</li>
+        <li><strong>Certificates unavailable</strong> - cannot view or download</li>
+        <li><strong>Account may be closed</strong> after extended non-payment</li>
+    </ul>
+</div>
+
+<h2>This is Your Last Chance</h2>
+
+<p>We've sent multiple reminders over the past {{ days_overdue }} days. We understand that circumstances vary, but we must enforce our payment policies to continue providing quality education.</p>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>Payment Options Available:</strong></p>
+    <ul style="margin: 0;">
+        <li>Update your credit/debit card</li>
+        <li>Add a new payment method</li>
+        <li>Contact us for payment plan options</li>
+        <li>Discuss alternative arrangements</li>
+    </ul>
+</div>
+
+<h2>Can't Pay Right Now?</h2>
+
+<p>If you're experiencing financial difficulties, please contact us immediately. We may be able to work out a payment plan or temporary arrangement. <strong>But you must contact us within 24 hours.</strong></p>
+
+<p style="text-align: center;">
+    <a href="mailto:billing@reanalytics.com" class="button button-secondary" style="color: #ffffff !important;">Contact Billing Team</a>
+</p>
+
+<h2>Prefer to Cancel?</h2>
+
+<p>If you wish to cancel your subscription instead, you can do so to avoid further charges. However, you will lose access to all courses immediately.</p>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/subscription/cancel" style="color: #666666; font-size: 14px; text-decoration: underline;">Cancel My Subscription</a>
+</p>
+
+<h2>Emergency Contact Information</h2>
+
+<div class="warning-box">
+    <p style="margin: 0;"><strong>URGENT SUPPORT - Contact us immediately:</strong></p>
+    <p style="margin: 10px 0 0 0;">
+        <strong>Email:</strong> <a href="mailto:urgent@reanalytics.com" style="color: #ff1f8f;">urgent@reanalytics.com</a><br>
+        <strong>Subject:</strong> Account #{{ subscription.id }} - Payment Issue<br>
+        <strong>Response Time:</strong> Within 4 hours
+    </p>
+</div>
+
+<p><strong>This is your final opportunity to prevent account suspension. Please act immediately.</strong></p>
+
+<p>Sincerely,<br>
+<strong>The ReAnalytics Collections Team</strong></p>
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

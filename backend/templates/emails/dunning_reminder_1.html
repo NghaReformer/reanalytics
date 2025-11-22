@@ -1,0 +1,73 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Payment Failed - Please Update Your Payment Method{% endblock %}
+
+{% block content %}
+<h1>Payment Issue with Your Subscription</h1>
+
+<p>Hi {{ subscription.customer.first_name|default:"there" }},</p>
+
+<p>We attempted to process your subscription payment, but unfortunately it didn't go through. This is often just a temporary issue, like an expired card or insufficient funds.</p>
+
+<div class="alert-box">
+    <p style="margin: 0;"><strong>Action Required:</strong> Please update your payment method to continue your subscription.</p>
+</div>
+
+<h2>Payment Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Subscription Plan:</td>
+        <td class="value">{{ subscription.plan.name }}</td>
+    </tr>
+    <tr>
+        <td class="label">Amount Due:</td>
+        <td class="value"><strong style="color: #3b4cca;">${{ amount_due|floatformat:2 }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Failed Payment Date:</td>
+        <td class="value">{{ subscription.last_payment_attempt|date:"F d, Y" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Days Overdue:</td>
+        <td class="value">{{ days_overdue }} days</td>
+    </tr>
+</table>
+
+<h2>Update Your Payment Method</h2>
+
+<p>To avoid any interruption to your service, please update your payment information now. It only takes a minute:</p>
+
+<p style="text-align: center;">
+    <a href="{{ update_payment_url }}" class="button">Update Payment Method</a>
+</p>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>What You'll Keep Access To:</strong></p>
+    <ul style="margin: 0;">
+        <li>Unlimited access to all courses</li>
+        <li>New content and course updates</li>
+        <li>Download course materials</li>
+        <li>Community forums and support</li>
+        <li>Certificates of completion</li>
+    </ul>
+</div>
+
+<h2>Need Help?</h2>
+
+<p>If you're experiencing technical difficulties or have questions about your payment, we're here to help:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:billing@reanalytics.com">billing@reanalytics.com</a></li>
+    <li><strong>Help Center:</strong> <a href="{{ frontend_url }}/support/billing">Billing Support</a></li>
+</ul>
+
+<p>We value your membership and want to ensure you continue enjoying ReAnalytics without interruption.</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Team</strong></p>
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}

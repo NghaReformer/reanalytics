@@ -1,0 +1,149 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Congratulations! Agent Application Approved{% endblock %}
+
+{% block content %}
+<h1>Congratulations, {{ agent.user.first_name|default:"there" }}! 🎉</h1>
+
+<p>We're thrilled to inform you that your application to become a ReAnalytics Agent has been <strong>approved</strong>!</p>
+
+<div class="success-box">
+    <p style="margin: 0; font-size: 20px; color: #00d084;"><strong>✓ You're Now an Official ReAnalytics Agent!</strong></p>
+</div>
+
+<h2>Your Agent Details</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Agent Code:</td>
+        <td class="value"><strong style="color: #3b4cca; font-size: 18px;">{{ agent.code }}</strong></td>
+    </tr>
+    <tr>
+        <td class="label">Activation Date:</td>
+        <td class="value">{{ agent.created_at|date:"F d, Y" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Status:</td>
+        <td class="value"><span style="color: #00d084; font-weight: bold;">ACTIVE</span></td>
+    </tr>
+    <tr>
+        <td class="label">Agent Level:</td>
+        <td class="value">{{ agent.level|default:"Standard" }} Agent</td>
+    </tr>
+</table>
+
+<h2>Commission Structure</h2>
+
+<p>As a ReAnalytics agent, you'll earn commissions on all sales made through your referrals:</p>
+
+<div class="info-box">
+    <h3 style="margin-top: 0; color: #3b4cca;">Your Commission Rates</h3>
+    <table class="details-table" style="margin: 0;">
+        {% if commission_rates %}
+            {% for rate in commission_rates %}
+            <tr>
+                <td class="label">Level {{ rate.level }}{% if rate.level == 1 %} (Direct Sales){% endif %}:</td>
+                <td class="value"><strong style="color: #00d084;">{{ rate.rate|floatformat:1 }}%</strong></td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td class="label">Level 1 (Direct Sales):</td>
+                <td class="value"><strong style="color: #00d084;">20%</strong></td>
+            </tr>
+            <tr>
+                <td class="label">Level 2:</td>
+                <td class="value"><strong style="color: #00d084;">10%</strong></td>
+            </tr>
+            <tr>
+                <td class="label">Level 3:</td>
+                <td class="value"><strong style="color: #00d084;">5%</strong></td>
+            </tr>
+        {% endif %}
+    </table>
+</div>
+
+<h2>Getting Started</h2>
+
+<p>Here's how to start earning commissions right away:</p>
+
+<div class="success-box">
+    <p style="margin-bottom: 10px;"><strong>Step 1: Access Your Agent Dashboard</strong></p>
+    <p style="margin: 0;">Monitor your commissions, track referrals, and access marketing materials.</p>
+</div>
+
+<p style="text-align: center;">
+    <a href="{{ dashboard_url }}/agent" class="button">Go to Agent Dashboard</a>
+</p>
+
+<div class="info-box">
+    <p style="margin-bottom: 10px;"><strong>Step 2: Share Your Referral Link</strong></p>
+    <p style="margin: 0 0 10px 0;">Your unique referral code: <strong style="color: #3b4cca;">{{ agent.code }}</strong></p>
+    <p style="margin: 0;">Share this code with your network to start earning commissions on all purchases made using your code.</p>
+</div>
+
+<div class="success-box">
+    <p style="margin-bottom: 10px;"><strong>Step 3: Promote ReAnalytics Courses</strong></p>
+    <p style="margin: 0;">Use our marketing materials, social media templates, and promotional content to effectively promote our courses.</p>
+</div>
+
+<h2>Agent Resources</h2>
+
+<p>We've prepared comprehensive resources to help you succeed:</p>
+
+<ul>
+    <li><strong>Marketing Materials:</strong> Banners, social media posts, and email templates</li>
+    <li><strong>Agent Training:</strong> Best practices for promoting courses effectively</li>
+    <li><strong>Analytics Dashboard:</strong> Real-time tracking of clicks and conversions</li>
+    <li><strong>Promotional Codes:</strong> Special discount codes to share with your audience</li>
+    <li><strong>Agent Community:</strong> Connect with other successful agents</li>
+</ul>
+
+<p style="text-align: center;">
+    <a href="{{ frontend_url }}/agent/resources" class="button button-secondary" style="color: #ffffff !important;">Access Agent Resources</a>
+</p>
+
+<h2>Payment Information</h2>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Minimum Payout:</td>
+        <td class="value">$50.00</td>
+    </tr>
+    <tr>
+        <td class="label">Payment Schedule:</td>
+        <td class="value">Monthly (1st of each month)</td>
+    </tr>
+    <tr>
+        <td class="label">Payment Method:</td>
+        <td class="value">{{ agent.payment_method|default:"Bank Transfer (Update in settings)" }}</td>
+    </tr>
+    <tr>
+        <td class="label">Processing Time:</td>
+        <td class="value">3-5 business days</td>
+    </tr>
+</table>
+
+<div class="alert-box">
+    <p style="margin: 0;"><strong>💡 Pro Tip:</strong> Update your payment information in your agent settings to ensure smooth payouts when you reach the minimum threshold.</p>
+</div>
+
+<h2>Terms & Conditions</h2>
+
+<p>Please review the <a href="{{ frontend_url }}/terms/agent">Agent Terms & Conditions</a> to understand your rights and responsibilities as a ReAnalytics agent.</p>
+
+<h2>Need Help?</h2>
+
+<p>Our agent support team is here to help you succeed:</p>
+
+<ul>
+    <li><strong>Email:</strong> <a href="mailto:agents@reanalytics.com">agents@reanalytics.com</a></li>
+    <li><strong>Agent Support:</strong> <a href="{{ frontend_url }}/agent/support">Help Center</a></li>
+    <li><strong>Community:</strong> <a href="{{ frontend_url }}/agent/community">Join Agent Forum</a></li>
+</ul>
+
+<p>Welcome to the ReAnalytics Agent family! We're excited to have you on board and look forward to your success.</p>
+
+<p>Best regards,<br>
+<strong>The ReAnalytics Agent Team</strong></p>
+{% endblock %}

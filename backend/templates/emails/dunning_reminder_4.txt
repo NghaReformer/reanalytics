@@ -1,0 +1,97 @@
+{% extends "emails/base.txt" %}
+
+{% block content %}
+FINAL WARNING: ACCOUNT SUSPENSION IMMINENT
+
+Hi {{ subscription.customer.first_name|default:"there" }},
+
+THIS IS YOUR FINAL NOTICE. Your ReAnalytics account will be suspended within
+24 hours if payment is not received.
+
+================================================================================
+*** FINAL WARNING ***
+
+ACCOUNT SUSPENSION IN 24 HOURS IF PAYMENT IS NOT UPDATED IMMEDIATELY.
+================================================================================
+
+CRITICAL ACCOUNT STATUS
+
+Subscription Plan: {{ subscription.plan.name }}
+Amount Due: ${{ amount_due|floatformat:2 }}
+Days Overdue: {{ days_overdue }} days
+Time Remaining: 24 HOURS
+Status: PENDING SUSPENSION
+
+================================================================================
+ACT NOW TO SAVE YOUR ACCOUNT
+================================================================================
+
+UPDATE PAYMENT NOW:
+
+{{ update_payment_url }}
+
+================================================================================
+WHAT HAPPENS WHEN YOUR ACCOUNT IS SUSPENDED
+================================================================================
+
+- IMMEDIATE LOSS OF ACCESS to all premium courses and content
+- UNABLE TO VIEW course videos, materials, or resources
+- COMMUNITY ACCESS REVOKED - no forums or discussions
+- SUPPORT TICKETS CLOSED - limited support available
+- CERTIFICATES UNAVAILABLE - cannot view or download
+- ACCOUNT MAY BE CLOSED after extended non-payment
+
+================================================================================
+THIS IS YOUR LAST CHANCE
+================================================================================
+
+We've sent multiple reminders over the past {{ days_overdue }} days. We understand that
+circumstances vary, but we must enforce our payment policies to continue
+providing quality education.
+
+PAYMENT OPTIONS AVAILABLE:
+
+- Update your credit/debit card
+- Add a new payment method
+- Contact us for payment plan options
+- Discuss alternative arrangements
+
+================================================================================
+CAN'T PAY RIGHT NOW?
+================================================================================
+
+If you're experiencing financial difficulties, please contact us immediately.
+We may be able to work out a payment plan or temporary arrangement. BUT YOU
+MUST CONTACT US WITHIN 24 HOURS.
+
+Contact billing team: billing@reanalytics.com
+
+================================================================================
+PREFER TO CANCEL?
+================================================================================
+
+If you wish to cancel your subscription instead, you can do so to avoid
+further charges. However, you will lose access to all courses immediately.
+
+Cancel subscription: {{ frontend_url }}/subscription/cancel
+
+================================================================================
+EMERGENCY CONTACT INFORMATION
+================================================================================
+
+URGENT SUPPORT - Contact us immediately:
+
+Email: urgent@reanalytics.com
+Subject: Account #{{ subscription.id }} - Payment Issue
+Response Time: Within 4 hours
+
+*** THIS IS YOUR FINAL OPPORTUNITY TO PREVENT ACCOUNT SUSPENSION. PLEASE ACT
+IMMEDIATELY. ***
+
+Sincerely,
+The ReAnalytics Collections Team
+{% endblock %}
+
+{% block unsubscribe %}
+{# Don't show unsubscribe on billing emails #}
+{% endblock %}
